@@ -38,3 +38,23 @@ class Loop(Repo):
         result = attempt(self.repo, head, "set x", command, model)
         self.assertEqual(result["cycles"], 1)
         self.assertIn("+x = 2", result["patch"])
+
+    def test_parallel(self):
+        from threading import Barrier
+        from code_harness.orchestrator import compete, winner
+
+        gate = Barrier(2)
+
+        def model(q):
+            if q["role"] == "planner":
+                return {"a.py": 0}
+            gate.wait(timeout=5)
+            new = ["x = 1  # longer", "x = 1"][q["attempt"]]
+            return [dict(path="a.py", old="x = 0", new=new)]
+
+        results = compete(self.repo, "change", ["true"], lambda _: model)
+        self.assertTrue(all(row["patch"] for row in results))
+        self.assertEqual(winner(results)["attempt"], 1)
+        self.assertIsNone(winner([{"patch": ""}]))
+        self.assertIsNone(winner([]))
+        self.assertEqual(git(self.repo, "worktree", "list").count(str(self.repo)), 1)

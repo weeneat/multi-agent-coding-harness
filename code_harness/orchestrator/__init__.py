@@ -39,3 +39,24 @@ def attempt(repo, revision, issue, command, model, number=0, rounds=3, timeout=3
             previous = current
             stats["failures"].append(feedback)
     return stats
+
+
+def winner(results):
+    passing = (row for row in results if row["patch"])
+    return min(passing, key=lambda row: (len(row["patch"].encode()), row["attempt"]),
+               default=None)
+
+
+def compete(repo, issue, command, factory, count=2, rounds=3, timeout=30):
+    from concurrent.futures import ThreadPoolExecutor
+    from ..sandbox import git
+
+    if not 1 <= count <= 16 or not 1 <= rounds <= 10 or not 0 < timeout <= 3600:
+        raise ValueError("expected 1–16 attempts, 1–10 rounds and timeout in (0, 3600]")
+    revision = git(repo, "rev-parse", "HEAD").strip()
+
+    def worker(number):
+        return attempt(repo, revision, issue, command, factory(number), number, rounds, timeout)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        return list(pool.map(worker, range(count)))
