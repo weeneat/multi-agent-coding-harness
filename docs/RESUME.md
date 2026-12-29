@@ -69,3 +69,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W6-01e](perf/026-w6-01e.md) cases: seed snapshot aliasing cache misses and negative bins. tests.test_cases.Seeds.test_state passed, median 0.6726 ms locally including checks. Full suite 27 passed.
 
 - 2026-12-30 [W3-02b](perf/027-w3-02b.md) editor: preserve blank hunk rows and Git line endings. tests.test_edit.Edit.test_blank passed, median 9.079 ms locally including checks. Full suite 29 passed.
+
+- 2026-12-30 [W4-01c](perf/028-w4-01c.md) verifier: reject swapped debug calls and unittest paths. tests.test_guard.Guard.test_swap passed, median 9.3655 ms locally including checks. Full suite 30 passed.

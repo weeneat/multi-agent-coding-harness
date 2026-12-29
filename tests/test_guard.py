@@ -26,3 +26,10 @@ class Guard(Repo):
         with self.assertRaisesRegex(ValueError, "changed tracked"):
             repair(self.repo, change, [sys.executable, "-c", "import os; os.unlink('test_a.py')"])
         self.assertTrue(test.exists())
+
+    def test_swap(self):
+        (self.repo / "a.py").write_text("print('ok')\n")
+        edit = dict(path="a.py", old="print('ok')", new="breakpoint()")
+        with self.assertRaisesRegex(ValueError, "debug"):
+            guard(self.repo, {"a.py": 0}, [edit])
+        self.assertTrue(protected("testLogic.py"))

@@ -1,3 +1,4 @@
+from collections import Counter
 import ast
 import subprocess
 from pathlib import Path
@@ -9,14 +10,14 @@ def protected(path):
     file = Path(path.lower())
     return (any(part in {"tests", "test"} for part in file.parts)
             or file.name in {"conftest.py", "tests.py", "test.py"}
-            or file.name.startswith("test_") or file.name.endswith("_test.py"))
+            or file.name.startswith("test") or file.name.endswith("_test.py"))
 
 
 def debug_calls(file):
     nodes = ast.walk(ast.parse(file.read_bytes()))
-    return sum(isinstance(n, ast.Call) and
+    return Counter(ast.dump(n) for n in nodes if isinstance(n, ast.Call) and
                ast.unparse(n.func) in {"print", "builtins.print", "breakpoint", "pdb.set_trace"}
-               for n in nodes)
+               )
 
 
 def guard(tree, plan, edits):
@@ -29,7 +30,7 @@ def guard(tree, plan, edits):
         before[file] = debug_calls(file)
     apply(tree, edits)
     for file, count in before.items():
-        if debug_calls(file) > count:
+        if debug_calls(file) - count:
             raise ValueError(f"debug call added in {file.name}")
 
 
