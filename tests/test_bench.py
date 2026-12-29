@@ -61,3 +61,8 @@ class Bench(TestCase):
         self.assertEqual(report["estimated_tokens_per_solve"], 30)
         self.assertEqual(report["mean_winner_iterations"], 2)
         self.assertEqual(report["test_rounds"], 5)
+
+    def test_unknown(self):
+        from code_harness.bench.__main__ import main
+        with self.assertRaises(SystemExit):
+            main(["no-such-bug"])

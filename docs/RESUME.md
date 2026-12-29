@@ -83,3 +83,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W6-02d](perf/033-w6-02d.md) bench: reject incomplete runs and false greens. tests.test_bench.Bench.test_validation passed, median 0.4187 ms locally including checks. Full suite 35 passed.
 
 - 2026-12-30 [W6-03](perf/034-w6-03.md) bench: compute solve rates iterations cycles and cost. tests.test_bench.Bench.test_metrics passed, median 0.3841 ms locally including checks. Full suite 36 passed.
+
+- 2026-12-30 [W6-04a](perf/035-w6-04a.md) bench: run named workloads and archive unique JSON reports. tests.test_bench.Bench.test_unknown passed, median 0.3592 ms locally including checks. Full suite 37 passed.
