@@ -15,3 +15,5 @@ Inspect ranked navigation with `python3 -m unittest tests.test_index -v`.
 Run `python3 -m unittest tests.test_edit tests.test_feedback` to try batch validation, unified hunks and failure extraction.
 
 For role replay, see `python3 -m unittest tests.test_cli.CLI.test_roles`. Provide issue, plan and replies in JSON, or issue and a model command argv.
+
+Try `python3 -m unittest tests.test_cli.CLI.test_parallel` for a two-candidate race. A scripts array supplies one replay per attempt.

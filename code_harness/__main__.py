@@ -6,28 +6,34 @@ import sys
 
 from .agents import provider
 from .editor import repair
-from .orchestrator import attempt
-from .sandbox import git
+from .orchestrator import compete, winner
 
 
 def solve(repo, spec, command):
     if "issue" not in spec:
         return repair(repo, spec, command)
-    if "model" in spec:
-        model = provider(spec["model"])
-    else:
-        replies = iter(spec["replies"])
+
+    def factory(number):
+        if "model" in spec:
+            return provider(spec["model"])
+        script = spec["scripts"][number] if "scripts" in spec else spec
+        replies = iter(script["replies"])
 
         def model(request):
             if request["role"] == "planner":
-                return spec["plan"]
-            return next(replies, spec["replies"][-1])
+                return script["plan"]
+            return next(replies, script["replies"][-1])
 
-    head = git(repo, "rev-parse", "HEAD").strip()
-    result = attempt(repo, head, spec["issue"], command, model,
-                     rounds=spec.get("rounds", 3), timeout=spec.get("timeout", 30))
-    patch = result.pop("patch")
-    print(json.dumps(result), file=sys.stderr)
+        return model
+
+    results = compete(repo, spec["issue"], command, factory,
+                      spec.get("attempts", len(spec.get("scripts", [spec]))),
+                      spec.get("rounds", 3), spec.get("timeout", 30))
+    best = winner(results)
+    patch = best["patch"] if best else ""
+    for row in results:
+        row["patch_bytes"] = len(row.pop("patch").encode())
+    print(json.dumps(dict(winner=best and best["attempt"], results=results)), file=sys.stderr)
     return int(not patch), patch
 
 
@@ -41,6 +47,8 @@ def main():
         parser.error("supply a test command")
     try:
         edit = json.loads(args.request.read_text())
+        if not isinstance(edit, dict):
+            raise ValueError("expected JSON object")
         code, output = solve(args.repo.resolve(), edit, args.command)
     except (KeyError, IndexError, ValueError, TypeError, SyntaxError, OSError, subprocess.SubprocessError) as error:
         parser.error(str(error))

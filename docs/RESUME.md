@@ -55,3 +55,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W5-01](perf/019-w5-01.md) loop: detect consecutive failures and inject a strategy hint. tests.test_loop.Loop.test_cycle passed, median 419.63 ms locally including checks. Full suite 20 passed.
 
 - 2026-12-30 [W5-02a](perf/020-w5-02a.md) loop: rank passing patches across two parallel workers. tests.test_loop.Loop.test_parallel passed, median 83.4866 ms locally including checks. Full suite 21 passed.
+
+- 2026-12-30 [W5-02b](perf/021-w5-02b.md) cli: emit the best diff and per-attempt diagnostics. tests.test_cli.CLI.test_parallel passed, median 141.8832 ms locally including checks. Full suite 22 passed.

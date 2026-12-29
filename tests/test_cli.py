@@ -32,3 +32,14 @@ class CLI(Repo):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("+x = 1", result.stdout)
         self.assertIn("nonempty", result.stderr)
+
+    def test_parallel(self):
+        request = self.repo / "input.json"
+        scripts = [dict(plan={"a.py": 0}, replies=[[dict(path="a.py", old="x = 0", new=line)]])
+                   for line in ("print(1)", "x = 1")]
+        request.write_text(json.dumps(dict(issue="fix", scripts=scripts, rounds=1)))
+        result = subprocess.run([sys.executable, "-m", "code_harness", self.repo, request, "true"],
+                                text=True, capture_output=True, timeout=10)
+        self.assertEqual(json.loads(result.stderr)["winner"], 1)
+        self.assertIn("+x = 1", result.stdout)
+        self.assertNotIn("print(1)", result.stdout)
