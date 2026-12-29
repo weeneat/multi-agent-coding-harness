@@ -67,3 +67,16 @@ class Edit(Repo):
         file = self.repo / "a.py"
         file.write_bytes(b"x = 0\r\ny = 1\r\n")
         self.assertIn("x = 0\r\n", git(self.repo, "diff"))
+
+    def test_round_trip(self):
+        from code_harness.editor import apply
+        from code_harness.editor.unified import parse
+        from code_harness.sandbox import checkout, git
+
+        change = dict(path="a.py", old="x = 0", new="x = 1")
+        patch = repair(self.repo, change, ["true"])[1]
+        with checkout(self.repo) as tree:
+            apply(tree, parse(patch))
+            self.assertEqual(git(tree, "diff"), patch)
+        with self.assertRaises(ValueError):
+            parse(patch.replace("diff --git a/a.py", "diff --git a/b.py"))

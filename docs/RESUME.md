@@ -89,3 +89,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W4-04b](perf/036-w4-04b.md) agents: adapt local chat completions to the role protocol. tests.test_chat.Chat.test_request passed, median 0.7125 ms locally including checks. Full suite 38 passed.
 
 - 2026-12-30 [W1-02c](perf/037-w1-02c.md) runner: verify CPU termination and bound noisy output. tests.test_runner.Limits.test_output passed, median 69.1051 ms locally including checks. Full suite 40 passed.
+
+- 2026-12-30 [W3-02c](perf/038-w3-02c.md) editor: accept Git diff headers and verify round trips. tests.test_edit.Edit.test_round_trip passed, median 80.5201 ms locally including checks. Full suite 41 passed.

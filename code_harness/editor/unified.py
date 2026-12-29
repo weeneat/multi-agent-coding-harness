@@ -5,6 +5,14 @@ def parse(patch):
     lines = iter(patch.splitlines())
     path, edits = None, []
     for line in lines:
+        if line.startswith("diff --git "):
+            metadata = line
+            line = next(lines, "")
+            if re.fullmatch(r"index [a-f0-9]+\.\.[a-f0-9]+(?: 100(?:644|755))?", line):
+                line = next(lines, "")
+            name = line.removeprefix("--- a/")
+            if not line.startswith("--- a/") or metadata != f"diff --git a/{name} b/{name}":
+                raise ValueError(f"inconsistent Git header near {metadata!r}")
         if line.startswith("--- a/"):
             path = line[6:]
             if next(lines, "") != "+++ b/" + path:
