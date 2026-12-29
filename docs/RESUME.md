@@ -37,3 +37,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W3-01b](perf/010-w3-01b.md) editor: validate whole batches before writing. tests.test_edit.Edit.test_batch passed, median 14.8111 ms locally including checks. Full suite 11 passed.
 
 - 2026-12-30 [W3-02](perf/011-w3-02.md) editor: parse counted unified hunks into bounded edits. tests.test_edit.Edit.test_unified passed, median 8.4871 ms locally including checks. Full suite 12 passed.
+
+- 2026-12-30 [W3-03](perf/012-w3-03.md) feedback: extract failure locations assertions and locals. tests.test_feedback.Feedback.test_formats passed, median 0.4179 ms locally including checks. Full suite 13 passed.
