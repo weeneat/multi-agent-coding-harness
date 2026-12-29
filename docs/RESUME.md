@@ -19,3 +19,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W1-01](perf/001-w1-01.md) sandbox: clean up detached edits after exceptions. tests.test_tree.Isolation.test_failure passed, median 14.1146 ms locally including checks. Full suite 1 passed.
 
 - 2026-12-30 [W1-02a](perf/002-w1-02a.md) runner: bound CPU memory and wall time. tests.test_runner.Limits.test_caps passed, median 228.2014 ms locally including checks. Full suite 2 passed.
+
+- 2026-12-30 [W1-02b](perf/003-w1-02b.md) runner: reap descendants on timeout and ordinary exit. tests.test_runner.Limits.test_descendants passed, median 400.5549 ms locally including checks. Full suite 3 passed.
