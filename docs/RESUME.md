@@ -73,3 +73,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W4-01c](perf/028-w4-01c.md) verifier: reject swapped debug calls and unittest paths. tests.test_guard.Guard.test_swap passed, median 9.3655 ms locally including checks. Full suite 30 passed.
 
 - 2026-12-30 [W5-02c](perf/029-w5-02c.md) loop: keep a winning peer when a provider times out. tests.test_loop.Loop.test_timeout passed, median 75.3503 ms locally including checks. Full suite 31 passed.
+
+- 2026-12-30 [W6-02a](perf/030-w6-02a.md) bench: materialize clean seeded Git repositories. tests.test_bench.Bench.test_seed passed, median 25.2986 ms locally including checks. Full suite 32 passed.
