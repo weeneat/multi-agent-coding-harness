@@ -71,3 +71,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W3-02b](perf/027-w3-02b.md) editor: preserve blank hunk rows and Git line endings. tests.test_edit.Edit.test_blank passed, median 9.079 ms locally including checks. Full suite 29 passed.
 
 - 2026-12-30 [W4-01c](perf/028-w4-01c.md) verifier: reject swapped debug calls and unittest paths. tests.test_guard.Guard.test_swap passed, median 9.3655 ms locally including checks. Full suite 30 passed.
+
+- 2026-12-30 [W5-02c](perf/029-w5-02c.md) loop: keep a winning peer when a provider times out. tests.test_loop.Loop.test_timeout passed, median 75.3503 ms locally including checks. Full suite 31 passed.

@@ -58,3 +58,17 @@ class Loop(Repo):
         self.assertIsNone(winner([{"patch": ""}]))
         self.assertIsNone(winner([]))
         self.assertEqual(git(self.repo, "worktree", "list").count(str(self.repo)), 1)
+
+    def test_timeout(self):
+        from subprocess import TimeoutExpired
+        from code_harness.orchestrator import compete, winner
+
+        def model(q):
+            if not q["attempt"]:
+                raise TimeoutExpired("model", 1)
+            if q["role"] == "planner":
+                return {"a.py": 0}
+            return [dict(path="a.py", old="x = 0", new="x = 1")]
+
+        results = compete(self.repo, "set x", ["true"], lambda _: model, rounds=1)
+        self.assertEqual(winner(results)["attempt"], 1)

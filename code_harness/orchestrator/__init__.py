@@ -1,6 +1,7 @@
 import hashlib
 import json
 import re
+from subprocess import TimeoutExpired
 
 from ..agents import code, plan_files
 from ..agents.feedback import summarize
@@ -30,6 +31,8 @@ def attempt(repo, revision, issue, command, model, number=0, rounds=3, timeout=3
                     stats["patch"] = output
                     return stats
                 feedback = dict(status=status, **summarize(output))
+            except TimeoutExpired:
+                feedback = {"message": "model response timed out"}
             except (SyntaxError, ValueError) as error:
                 feedback = {"message": str(error)[:1600]}
             current = signature(feedback)
