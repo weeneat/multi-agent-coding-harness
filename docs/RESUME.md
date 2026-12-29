@@ -51,3 +51,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W4-03](perf/017-w4-03.md) loop: retry failed edits from a clean pinned checkout. tests.test_loop.Loop.test_retry passed, median 251.7553 ms locally including checks. Full suite 18 passed.
 
 - 2026-12-30 [W4-04](perf/018-w4-04.md) cli: run role replays and command providers. tests.test_cli.CLI.test_roles passed, median 151.2774 ms locally including checks. Full suite 19 passed.
+
+- 2026-12-30 [W5-01](perf/019-w5-01.md) loop: detect consecutive failures and inject a strategy hint. tests.test_loop.Loop.test_cycle passed, median 419.63 ms locally including checks. Full suite 20 passed.
