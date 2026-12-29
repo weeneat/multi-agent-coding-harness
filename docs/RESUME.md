@@ -61,3 +61,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W6-01a](perf/022-w6-01a.md) cases: seed pagination intervals and rolling windows. tests.test_cases.Seeds.test_boundaries passed, median 0.6017 ms locally including checks. Full suite 23 passed.
 
 - 2026-12-30 [W6-01b](perf/023-w6-01b.md) cases: seed keyword generator and schema migrations. tests.test_cases.Seeds.test_migrations passed, median 0.6331 ms locally including checks. Full suite 24 passed.
+
+- 2026-12-30 [W6-01c](perf/024-w6-01c.md) cases: seed thread coroutine and callback isolation. tests.test_cases.Seeds.test_concurrency passed, median 0.6147 ms locally including checks. Full suite 25 passed.
