@@ -2,7 +2,9 @@
 
 ## Demonstrated work
 
-Pending verification.
+- Built a Python Planner–Coder–Verifier harness with two parallel Git worktrees, AST navigation and reversible multi-file edits.
+- Measured 5.59 ms median worktree creation plus teardown over 30 small tmpfs samples on an i7-10750H.
+- Detected nine repeated failures per run across 15 scripted repairs and verified cleanup under CPU, memory and wall limits.
 
 ## Targets
 
@@ -10,7 +12,7 @@ Pending verification.
 
 ## Skills
 
-To be linked to verified results.
+Linux process groups and subreapers (W1-02b/d), Git isolation (W1-01/b), Python AST and graph ranking (W2), diff validation (W3), JSON model adapters (W4), concurrent orchestration (W5), paired benchmarking and fault injection (W6).
 
 ## Evidence log
 
@@ -97,3 +99,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W1-02d](perf/040-w1-02d.md) runner: let the supervisor clean up after Ctrl-C. tests.test_runner.Limits.test_interrupt passed, median 696.1689 ms locally including checks. Full suite 43 passed.
 
 - 2026-12-30 [W6-04b](perf/041-w6-04b.md) bench: record runtime conditions and enforce timing failures. tests.test_bench.Bench.test_limit passed, median 3.7375 ms locally including checks. Full suite 44 passed.
+
+- 2026-12-30 [W6-04c](PERFORMANCE.md) Final acceptance at 119b9a9. 44 tests passed without skips. Two full scripted runs solved 15/15 at three candidates in both modes. First candidate passed 6/15 without feedback and 15/15 with retries. No live model measured.

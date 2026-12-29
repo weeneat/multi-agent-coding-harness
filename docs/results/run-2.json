@@ -1,0 +1,1391 @@
+{
+  "start": 1798577873652909182,
+  "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "system": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "git": "git version 2.53.0",
+  "revision": "119b9a9c18321c50ccdfdf4b897102cc6bd97505",
+  "tasks": [
+    {
+      "name": "pages",
+      "worktree_ms": 5.599705036729574,
+      "single": {
+        "seconds": 0.6962657159892842,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "089c40804d4ce1fb7b95fb114fdda5832c1e5613",
+            "bytes": 844,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_pages.py",
+                "line": 4,
+                "message": ">       assert page('abcde', 1, 2) == 'ab'\nE       AssertionError: assert 'a' == 'ab'\nE         - ab\nE         + a\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "089c40804d4ce1fb7b95fb114fdda5832c1e5613",
+            "bytes": 851,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_pages.py",
+                "line": 4,
+                "message": ">       assert page('abcde', 1, 2) == 'ab'\nE       AssertionError: assert 'cd' == 'ab'\nE         - ab\nE         + cd\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "089c40804d4ce1fb7b95fb114fdda5832c1e5613",
+            "bytes": 946,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/bounds.py b/bounds.py\nindex abeeccb..1c1df7f 100644\n--- a/bounds.py\n+++ b/bounds.py\n@@ -1,2 +1,2 @@\n def start(page, size):\n-    return page * size\n+    return (page - 1) * size\ndiff --git a/pager.py b/pager.py\nindex 80c72a1..f631b73 100644\n--- a/pager.py\n+++ b/pager.py\n@@ -2,4 +2,4 @@ from bounds import start\n \n def page(rows, n, size):\n     i = start(n, size)\n-    return rows[i:i + size - 1]\n+    return rows[i:i + size]\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "full": {
+        "seconds": 1.1062610119115561,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "089c40804d4ce1fb7b95fb114fdda5832c1e5613",
+            "bytes": 3041,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_pages.py",
+                "line": 4,
+                "message": ">       assert page('abcde', 1, 2) == 'ab'\nE       AssertionError: assert 'a' == 'ab'\nE         - ab\nE         + a\nAssertionError"
+              },
+              {
+                "status": 1,
+                "file": "test_pages.py",
+                "line": 4,
+                "message": ">       assert page('abcde', 1, 2) == 'ab'\nE       AssertionError: assert 'a' == 'ab'\nE         - ab\nE         + a\nAssertionError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/bounds.py b/bounds.py\nindex abeeccb..1c1df7f 100644\n--- a/bounds.py\n+++ b/bounds.py\n@@ -1,2 +1,2 @@\n def start(page, size):\n-    return page * size\n+    return (page - 1) * size\ndiff --git a/pager.py b/pager.py\nindex 80c72a1..f631b73 100644\n--- a/pager.py\n+++ b/pager.py\n@@ -2,4 +2,4 @@ from bounds import start\n \n def page(rows, n, size):\n     i = start(n, size)\n-    return rows[i:i + size - 1]\n+    return rows[i:i + size]\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "089c40804d4ce1fb7b95fb114fdda5832c1e5613",
+            "bytes": 2110,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_pages.py",
+                "line": 4,
+                "message": ">       assert page('abcde', 1, 2) == 'ab'\nE       AssertionError: assert 'cd' == 'ab'\nE         - ab\nE         + cd\nAssertionError"
+              }
+            ],
+            "patch": "diff --git a/bounds.py b/bounds.py\nindex abeeccb..1c1df7f 100644\n--- a/bounds.py\n+++ b/bounds.py\n@@ -1,2 +1,2 @@\n def start(page, size):\n-    return page * size\n+    return (page - 1) * size\ndiff --git a/pager.py b/pager.py\nindex 80c72a1..f631b73 100644\n--- a/pager.py\n+++ b/pager.py\n@@ -2,4 +2,4 @@ from bounds import start\n \n def page(rows, n, size):\n     i = start(n, size)\n-    return rows[i:i + size - 1]\n+    return rows[i:i + size]\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "089c40804d4ce1fb7b95fb114fdda5832c1e5613",
+            "bytes": 1245,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/bounds.py b/bounds.py\nindex abeeccb..1c1df7f 100644\n--- a/bounds.py\n+++ b/bounds.py\n@@ -1,2 +1,2 @@\n def start(page, size):\n-    return page * size\n+    return (page - 1) * size\ndiff --git a/pager.py b/pager.py\nindex 80c72a1..f631b73 100644\n--- a/pager.py\n+++ b/pager.py\n@@ -2,4 +2,4 @@ from bounds import start\n \n def page(rows, n, size):\n     i = start(n, size)\n-    return rows[i:i + size - 1]\n+    return rows[i:i + size]\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "leases",
+      "worktree_ms": 5.295998998917639,
+      "full": {
+        "seconds": 1.125430759973824,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "0a02234632b4e3dc2ab335aea1cc27aece430acb",
+            "bytes": 3208,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_access.py",
+                "line": 4,
+                "message": ">       assert [t for t in range(6) if active(t, 2, 4)] == [2, 3]\nE       assert [3] == [2, 3]\nE         At index 0 diff: 3 != 2\nE         Right contains one more item: 3\nE         Use -v to get more diff\nAssertionError"
+              },
+              {
+                "status": 1,
+                "file": "test_access.py",
+                "line": 4,
+                "message": ">       assert [t for t in range(6) if active(t, 2, 4)] == [2, 3]\nE       assert [3] == [2, 3]\nE         At index 0 diff: 3 != 2\nE         Right contains one more item: 3\nE         Use -v to get more diff\nAssertionError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/access.py b/access.py\nindex 54d0429..3beff9d 100644\n--- a/access.py\n+++ b/access.py\n@@ -1,4 +1,4 @@\n from lease import expired\n \n def active(now, start, end):\n-    return now > start and not expired(now, end)\n+    return now >= start and not expired(now, end)\ndiff --git a/lease.py b/lease.py\nindex 86a21c6..5f7a7ae 100644\n--- a/lease.py\n+++ b/lease.py\n@@ -1,2 +1,2 @@\n def expired(now, end):\n-    return now > end\n+    return now >= end\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "0a02234632b4e3dc2ab335aea1cc27aece430acb",
+            "bytes": 2223,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_access.py",
+                "line": 4,
+                "message": ">       assert [t for t in range(6) if active(t, 2, 4)] == [2, 3]\nE       assert [2, 3, 4] == [2, 3]\nE         Left contains one more item: 4\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "diff --git a/access.py b/access.py\nindex 54d0429..3beff9d 100644\n--- a/access.py\n+++ b/access.py\n@@ -1,4 +1,4 @@\n from lease import expired\n \n def active(now, start, end):\n-    return now > start and not expired(now, end)\n+    return now >= start and not expired(now, end)\ndiff --git a/lease.py b/lease.py\nindex 86a21c6..5f7a7ae 100644\n--- a/lease.py\n+++ b/lease.py\n@@ -1,2 +1,2 @@\n def expired(now, end):\n-    return now > end\n+    return now >= end\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "0a02234632b4e3dc2ab335aea1cc27aece430acb",
+            "bytes": 1268,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/access.py b/access.py\nindex 54d0429..3beff9d 100644\n--- a/access.py\n+++ b/access.py\n@@ -1,4 +1,4 @@\n from lease import expired\n \n def active(now, start, end):\n-    return now > start and not expired(now, end)\n+    return now >= start and not expired(now, end)\ndiff --git a/lease.py b/lease.py\nindex 86a21c6..5f7a7ae 100644\n--- a/lease.py\n+++ b/lease.py\n@@ -1,2 +1,2 @@\n def expired(now, end):\n-    return now > end\n+    return now >= end\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "single": {
+        "seconds": 0.6806473420001566,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "0a02234632b4e3dc2ab335aea1cc27aece430acb",
+            "bytes": 809,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_access.py",
+                "line": 4,
+                "message": ">       assert [t for t in range(6) if active(t, 2, 4)] == [2, 3]\nE       assert [3] == [2, 3]\nE         At index 0 diff: 3 != 2\nE         Right contains one more item: 3\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "0a02234632b4e3dc2ab335aea1cc27aece430acb",
+            "bytes": 866,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_access.py",
+                "line": 4,
+                "message": ">       assert [t for t in range(6) if active(t, 2, 4)] == [2, 3]\nE       assert [2, 3, 4] == [2, 3]\nE         Left contains one more item: 4\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "0a02234632b4e3dc2ab335aea1cc27aece430acb",
+            "bytes": 951,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/access.py b/access.py\nindex 54d0429..3beff9d 100644\n--- a/access.py\n+++ b/access.py\n@@ -1,4 +1,4 @@\n from lease import expired\n \n def active(now, start, end):\n-    return now > start and not expired(now, end)\n+    return now >= start and not expired(now, end)\ndiff --git a/lease.py b/lease.py\nindex 86a21c6..5f7a7ae 100644\n--- a/lease.py\n+++ b/lease.py\n@@ -1,2 +1,2 @@\n def expired(now, end):\n-    return now > end\n+    return now >= end\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "windows",
+      "worktree_ms": 5.075083114206791,
+      "single": {
+        "seconds": 0.6279311800608411,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "81788b586ea48b0f54652cc60cf1fafa4fcc4fbc",
+            "bytes": 882,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/offsets.py b/offsets.py\nindex ef3e583..e9de457 100644\n--- a/offsets.py\n+++ b/offsets.py\n@@ -1,2 +1,2 @@\n def offsets(n, width):\n-    return range(n - width)\n+    return range(n - width + 1)\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "81788b586ea48b0f54652cc60cf1fafa4fcc4fbc",
+            "bytes": 882,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/offsets.py b/offsets.py\nindex ef3e583..e9de457 100644\n--- a/offsets.py\n+++ b/offsets.py\n@@ -1,2 +1,2 @@\n def offsets(n, width):\n-    return range(n - width)\n+    return range(n - width + 1)\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "81788b586ea48b0f54652cc60cf1fafa4fcc4fbc",
+            "bytes": 882,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/offsets.py b/offsets.py\nindex ef3e583..e9de457 100644\n--- a/offsets.py\n+++ b/offsets.py\n@@ -1,2 +1,2 @@\n def offsets(n, width):\n-    return range(n - width)\n+    return range(n - width + 1)\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "full": {
+        "seconds": 0.6348874289542437,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "81788b586ea48b0f54652cc60cf1fafa4fcc4fbc",
+            "bytes": 1029,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/offsets.py b/offsets.py\nindex ef3e583..e9de457 100644\n--- a/offsets.py\n+++ b/offsets.py\n@@ -1,2 +1,2 @@\n def offsets(n, width):\n-    return range(n - width)\n+    return range(n - width + 1)\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "81788b586ea48b0f54652cc60cf1fafa4fcc4fbc",
+            "bytes": 1029,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/offsets.py b/offsets.py\nindex ef3e583..e9de457 100644\n--- a/offsets.py\n+++ b/offsets.py\n@@ -1,2 +1,2 @@\n def offsets(n, width):\n-    return range(n - width)\n+    return range(n - width + 1)\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "81788b586ea48b0f54652cc60cf1fafa4fcc4fbc",
+            "bytes": 1029,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/offsets.py b/offsets.py\nindex ef3e583..e9de457 100644\n--- a/offsets.py\n+++ b/offsets.py\n@@ -1,2 +1,2 @@\n def offsets(n, width):\n-    return range(n - width)\n+    return range(n - width + 1)\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "retry",
+      "worktree_ms": 5.030420026741922,
+      "full": {
+        "seconds": 1.1014249109430239,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "e642672c4261a5597808926432ead31550f62a09",
+            "bytes": 3182,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "worker.py",
+                "line": 4,
+                "message": ">       assert worker.retry() == 2000\n\n>       return schedule(2)\nE       TypeError: schedule() takes 0 positional arguments but 1 was given\nTypeError"
+              },
+              {
+                "status": 1,
+                "file": "worker.py",
+                "line": 4,
+                "message": ">       assert worker.retry() == 2000\n\n>       return schedule(2)\nE       TypeError: schedule() takes 0 positional arguments but 1 was given\nTypeError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/client.py b/client.py\nindex 6066b54..9d01a9c 100644\n--- a/client.py\n+++ b/client.py\n@@ -1,4 +1,4 @@\n from delay import schedule\n \n def retry(seconds):\n-    return schedule(delay=seconds)\n+    return schedule(delay_ms=seconds * 1000)\ndiff --git a/worker.py b/worker.py\nindex cf1f938..6f5b085 100644\n--- a/worker.py\n+++ b/worker.py\n@@ -1,4 +1,4 @@\n from delay import schedule\n \n def retry():\n-    return schedule(2)\n+    return schedule(delay_ms=2000)\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "e642672c4261a5597808926432ead31550f62a09",
+            "bytes": 2230,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "client.py",
+                "line": 4,
+                "message": ">       assert client.retry(0.25) == 250\n\nseconds = 0.25\n>       return schedule(delay=seconds)\nE       TypeError: schedule() got an unexpected keyword argument 'delay'\nseconds    = 0.25\nTypeError"
+              }
+            ],
+            "patch": "diff --git a/client.py b/client.py\nindex 6066b54..9d01a9c 100644\n--- a/client.py\n+++ b/client.py\n@@ -1,4 +1,4 @@\n from delay import schedule\n \n def retry(seconds):\n-    return schedule(delay=seconds)\n+    return schedule(delay_ms=seconds * 1000)\ndiff --git a/worker.py b/worker.py\nindex cf1f938..6f5b085 100644\n--- a/worker.py\n+++ b/worker.py\n@@ -1,4 +1,4 @@\n from delay import schedule\n \n def retry():\n-    return schedule(2)\n+    return schedule(delay_ms=2000)\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "e642672c4261a5597808926432ead31550f62a09",
+            "bytes": 1310,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/client.py b/client.py\nindex 6066b54..9d01a9c 100644\n--- a/client.py\n+++ b/client.py\n@@ -1,4 +1,4 @@\n from delay import schedule\n \n def retry(seconds):\n-    return schedule(delay=seconds)\n+    return schedule(delay_ms=seconds * 1000)\ndiff --git a/worker.py b/worker.py\nindex cf1f938..6f5b085 100644\n--- a/worker.py\n+++ b/worker.py\n@@ -1,4 +1,4 @@\n from delay import schedule\n \n def retry():\n-    return schedule(2)\n+    return schedule(delay_ms=2000)\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "single": {
+        "seconds": 0.7407968249171972,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "e642672c4261a5597808926432ead31550f62a09",
+            "bytes": 918,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "worker.py",
+                "line": 4,
+                "message": ">       assert worker.retry() == 2000\n\n>       return schedule(2)\nE       TypeError: schedule() takes 0 positional arguments but 1 was given\nTypeError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "e642672c4261a5597808926432ead31550f62a09",
+            "bytes": 896,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "client.py",
+                "line": 4,
+                "message": ">       assert client.retry(0.25) == 250\n\nseconds = 0.25\n>       return schedule(delay=seconds)\nE       TypeError: schedule() got an unexpected keyword argument 'delay'\nseconds    = 0.25\nTypeError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "e642672c4261a5597808926432ead31550f62a09",
+            "bytes": 1019,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/client.py b/client.py\nindex 6066b54..9d01a9c 100644\n--- a/client.py\n+++ b/client.py\n@@ -1,4 +1,4 @@\n from delay import schedule\n \n def retry(seconds):\n-    return schedule(delay=seconds)\n+    return schedule(delay_ms=seconds * 1000)\ndiff --git a/worker.py b/worker.py\nindex cf1f938..6f5b085 100644\n--- a/worker.py\n+++ b/worker.py\n@@ -1,4 +1,4 @@\n from delay import schedule\n \n def retry():\n-    return schedule(2)\n+    return schedule(delay_ms=2000)\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "stream",
+      "worktree_ms": 5.099005997180939,
+      "single": {
+        "seconds": 0.6793058840557933,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "25e436d1e9c1075aa916dcb70d5f59cd99b5de00",
+            "bytes": 816,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/report.py b/report.py\nindex a5eaf1c..2789eb6 100644\n--- a/report.py\n+++ b/report.py\n@@ -1,5 +1,5 @@\n from source import rows\n \n def report(text):\n-    data = rows(text)\n+    data = list(rows(text))\n     return sum(1 for _ in data), list(data)\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "25e436d1e9c1075aa916dcb70d5f59cd99b5de00",
+            "bytes": 816,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/report.py b/report.py\nindex a5eaf1c..2789eb6 100644\n--- a/report.py\n+++ b/report.py\n@@ -1,5 +1,5 @@\n from source import rows\n \n def report(text):\n-    data = rows(text)\n+    data = list(rows(text))\n     return sum(1 for _ in data), list(data)\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "25e436d1e9c1075aa916dcb70d5f59cd99b5de00",
+            "bytes": 816,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/report.py b/report.py\nindex a5eaf1c..2789eb6 100644\n--- a/report.py\n+++ b/report.py\n@@ -1,5 +1,5 @@\n from source import rows\n \n def report(text):\n-    data = rows(text)\n+    data = list(rows(text))\n     return sum(1 for _ in data), list(data)\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "full": {
+        "seconds": 0.6385869659716263,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "25e436d1e9c1075aa916dcb70d5f59cd99b5de00",
+            "bytes": 1052,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/report.py b/report.py\nindex a5eaf1c..2789eb6 100644\n--- a/report.py\n+++ b/report.py\n@@ -1,5 +1,5 @@\n from source import rows\n \n def report(text):\n-    data = rows(text)\n+    data = list(rows(text))\n     return sum(1 for _ in data), list(data)\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "25e436d1e9c1075aa916dcb70d5f59cd99b5de00",
+            "bytes": 1052,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/report.py b/report.py\nindex a5eaf1c..2789eb6 100644\n--- a/report.py\n+++ b/report.py\n@@ -1,5 +1,5 @@\n from source import rows\n \n def report(text):\n-    data = rows(text)\n+    data = list(rows(text))\n     return sum(1 for _ in data), list(data)\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "25e436d1e9c1075aa916dcb70d5f59cd99b5de00",
+            "bytes": 1052,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/report.py b/report.py\nindex a5eaf1c..2789eb6 100644\n--- a/report.py\n+++ b/report.py\n@@ -1,5 +1,5 @@\n from source import rows\n \n def report(text):\n-    data = rows(text)\n+    data = list(rows(text))\n     return sum(1 for _ in data), list(data)\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "schema",
+      "worktree_ms": 5.544950952753425,
+      "full": {
+        "seconds": 1.1137732160277665,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "7d140d1bb272bfec265281427e888e0484e53381",
+            "bytes": 2809,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "reader.py",
+                "line": 2,
+                "message": ">       assert decode(encode(7)) == 7\n\nrow = {'id': 7}\n>       return row['uid']\nE       KeyError: 'uid'\nrow        = {'id': 7}\nKeyError"
+              },
+              {
+                "status": 1,
+                "file": "reader.py",
+                "line": 2,
+                "message": ">       assert decode(encode(7)) == 7\n\nrow = {'id': 7}\n>       return row['uid']\nE       KeyError: 'uid'\nrow        = {'id': 7}\nKeyError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/reader.py b/reader.py\nindex 2bd756a..a3c5866 100644\n--- a/reader.py\n+++ b/reader.py\n@@ -1,2 +1,2 @@\n def decode(row):\n-    return row['uid']\n+    return row['id'] if 'id' in row else row['uid']\ndiff --git a/writer.py b/writer.py\nindex 2633aab..517c69b 100644\n--- a/writer.py\n+++ b/writer.py\n@@ -1,2 +1,2 @@\n def encode(key):\n-    return {'uid': key}\n+    return {'id': key}\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "7d140d1bb272bfec265281427e888e0484e53381",
+            "bytes": 2100,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_schema.py",
+                "line": 5,
+                "message": ">       assert encode(0) == {'id': 0}\nE       AssertionError: assert {'uid': 0} == {'id': 0}\nE         Left contains 1 more item:\nE         {'uid': 0}\nE         Right contains 1 more item:\nE         {'id': 0}\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "diff --git a/reader.py b/reader.py\nindex 2bd756a..a3c5866 100644\n--- a/reader.py\n+++ b/reader.py\n@@ -1,2 +1,2 @@\n def decode(row):\n-    return row['uid']\n+    return row['id'] if 'id' in row else row['uid']\ndiff --git a/writer.py b/writer.py\nindex 2633aab..517c69b 100644\n--- a/writer.py\n+++ b/writer.py\n@@ -1,2 +1,2 @@\n def encode(key):\n-    return {'uid': key}\n+    return {'id': key}\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "7d140d1bb272bfec265281427e888e0484e53381",
+            "bytes": 1167,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/reader.py b/reader.py\nindex 2bd756a..a3c5866 100644\n--- a/reader.py\n+++ b/reader.py\n@@ -1,2 +1,2 @@\n def decode(row):\n-    return row['uid']\n+    return row['id'] if 'id' in row else row['uid']\ndiff --git a/writer.py b/writer.py\nindex 2633aab..517c69b 100644\n--- a/writer.py\n+++ b/writer.py\n@@ -1,2 +1,2 @@\n def encode(key):\n-    return {'uid': key}\n+    return {'id': key}\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "single": {
+        "seconds": 0.6839210140751675,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "7d140d1bb272bfec265281427e888e0484e53381",
+            "bytes": 828,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "reader.py",
+                "line": 2,
+                "message": ">       assert decode(encode(7)) == 7\n\nrow = {'id': 7}\n>       return row['uid']\nE       KeyError: 'uid'\nrow        = {'id': 7}\nKeyError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "7d140d1bb272bfec265281427e888e0484e53381",
+            "bytes": 855,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_schema.py",
+                "line": 5,
+                "message": ">       assert encode(0) == {'id': 0}\nE       AssertionError: assert {'uid': 0} == {'id': 0}\nE         Left contains 1 more item:\nE         {'uid': 0}\nE         Right contains 1 more item:\nE         {'id': 0}\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "7d140d1bb272bfec265281427e888e0484e53381",
+            "bytes": 945,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/reader.py b/reader.py\nindex 2bd756a..a3c5866 100644\n--- a/reader.py\n+++ b/reader.py\n@@ -1,2 +1,2 @@\n def decode(row):\n-    return row['uid']\n+    return row['id'] if 'id' in row else row['uid']\ndiff --git a/writer.py b/writer.py\nindex 2633aab..517c69b 100644\n--- a/writer.py\n+++ b/writer.py\n@@ -1,2 +1,2 @@\n def encode(key):\n-    return {'uid': key}\n+    return {'id': key}\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "threads",
+      "worktree_ms": 5.056875990703702,
+      "single": {
+        "seconds": 0.683170203003101,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "92258690aae45e4e7c64719af693449d497c77ed",
+            "bytes": 973,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/current.py b/current.py\nindex 554ec55..4c22541 100644\n--- a/current.py\n+++ b/current.py\n@@ -1,3 +1,3 @@\n import threading\n \n-state = type('State', (), {})()\n+state = threading.local()\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "92258690aae45e4e7c64719af693449d497c77ed",
+            "bytes": 973,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/current.py b/current.py\nindex 554ec55..4c22541 100644\n--- a/current.py\n+++ b/current.py\n@@ -1,3 +1,3 @@\n import threading\n \n-state = type('State', (), {})()\n+state = threading.local()\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "92258690aae45e4e7c64719af693449d497c77ed",
+            "bytes": 973,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/current.py b/current.py\nindex 554ec55..4c22541 100644\n--- a/current.py\n+++ b/current.py\n@@ -1,3 +1,3 @@\n import threading\n \n-state = type('State', (), {})()\n+state = threading.local()\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "full": {
+        "seconds": 0.6901519040111452,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "92258690aae45e4e7c64719af693449d497c77ed",
+            "bytes": 969,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/current.py b/current.py\nindex 554ec55..4c22541 100644\n--- a/current.py\n+++ b/current.py\n@@ -1,3 +1,3 @@\n import threading\n \n-state = type('State', (), {})()\n+state = threading.local()\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "92258690aae45e4e7c64719af693449d497c77ed",
+            "bytes": 969,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/current.py b/current.py\nindex 554ec55..4c22541 100644\n--- a/current.py\n+++ b/current.py\n@@ -1,3 +1,3 @@\n import threading\n \n-state = type('State', (), {})()\n+state = threading.local()\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "92258690aae45e4e7c64719af693449d497c77ed",
+            "bytes": 969,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/current.py b/current.py\nindex 554ec55..4c22541 100644\n--- a/current.py\n+++ b/current.py\n@@ -1,3 +1,3 @@\n import threading\n \n-state = type('State', (), {})()\n+state = threading.local()\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "tasks",
+      "worktree_ms": 5.242874030955136,
+      "full": {
+        "seconds": 1.0618529949570075,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "e05b32e5883dc79b72017199cb0540fe409f5cc5",
+            "bytes": 3210,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_service.py",
+                "line": 8,
+                "message": ">       assert asyncio.run(run()) == [1, 2]\nE       assert [2, 2] == [1, 2]\nE         At index 0 diff: 2 != 1\nE         Use -v to get more diff\nAssertionError"
+              },
+              {
+                "status": 1,
+                "file": "test_service.py",
+                "line": 8,
+                "message": ">       assert asyncio.run(run()) == [1, 2]\nE       assert [2, 2] == [1, 2]\nE         At index 0 diff: 2 != 1\nE         Use -v to get more diff\nAssertionError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/service.py b/service.py\nindex 5018a72..86c3d39 100644\n--- a/service.py\n+++ b/service.py\n@@ -1,6 +1,6 @@\n import asyncio, session\n \n async def handle(uid):\n-    session.user = uid\n+    session.user.set(uid)\n     await asyncio.sleep(0)\n-    return session.user\n+    return session.user.get()\ndiff --git a/session.py b/session.py\nindex 0d8b496..c064c46 100644\n--- a/session.py\n+++ b/session.py\n@@ -1,3 +1,3 @@\n import contextvars\n \n-user = None\n+user = contextvars.ContextVar('user')\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "e05b32e5883dc79b72017199cb0540fe409f5cc5",
+            "bytes": 3497,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "service.py",
+                "line": 4,
+                "message": ">       assert asyncio.run(run()) == [1, 2]\n\nin run\ndebug      = None\nloop_factory = None\nmain       = <coroutine object run at 0x7bc105b567a0>\nrunner     = <asyncio.runners.Runner object at 0x7bc105b85160>\nin run\ncontext    = <_contextvars.Context object at 0x7bc106573bc0>\ncoro       = <coroutine object run at 0x7bc105b567a0>\nself       = <asyncio.runners.Runner object at 0x7bc105b85160>\nsigint_handler = functools.partial(<bound method Runner._on_sigint of <asyncio.runners.Runner object at 0x7bc105b85160>>, main_task=<Ta.../tmp/harness_yqeuk8tc/attempt/test_service.py:4> exception=AttributeError(\"'NoneType' object has no attribute 'set'\")>)\ntask       = <Task finished name='Task-1' coro=<run() done, defined at /tmp/harness_yqeuk8tc/attempt/test_service.py:4> exception=AttributeError(\"'NoneType' object has no attribute 'set'\")>\nin run_until_complete\nfuture     = <Task finished name='Task-1' coro=<run() done, defined at /tmp/harness_yqeuk8tc/attempt/test_service.py:4> exception=AttributeError(\"'NoneType' object has no attribute 'set'\")>\nnew_task   = False\nself       = <_UnixSelectorEventLoop running=False closed=True debug=False>\nin run\nuid = 1\n>       session.user.set(uid)\nE       AttributeError: 'NoneType' object has no attribute 'set'\nuid        = 1\nAttributeError"
+              }
+            ],
+            "patch": "diff --git a/service.py b/service.py\nindex 5018a72..86c3d39 100644\n--- a/service.py\n+++ b/service.py\n@@ -1,6 +1,6 @@\n import asyncio, session\n \n async def handle(uid):\n-    session.user = uid\n+    session.user.set(uid)\n     await asyncio.sleep(0)\n-    return session.user\n+    return session.user.get()\ndiff --git a/session.py b/session.py\nindex 0d8b496..c064c46 100644\n--- a/session.py\n+++ b/session.py\n@@ -1,3 +1,3 @@\n import contextvars\n \n-user = None\n+user = contextvars.ContextVar('user')\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "e05b32e5883dc79b72017199cb0540fe409f5cc5",
+            "bytes": 1352,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/service.py b/service.py\nindex 5018a72..86c3d39 100644\n--- a/service.py\n+++ b/service.py\n@@ -1,6 +1,6 @@\n import asyncio, session\n \n async def handle(uid):\n-    session.user = uid\n+    session.user.set(uid)\n     await asyncio.sleep(0)\n-    return session.user\n+    return session.user.get()\ndiff --git a/session.py b/session.py\nindex 0d8b496..c064c46 100644\n--- a/session.py\n+++ b/session.py\n@@ -1,3 +1,3 @@\n import contextvars\n \n-user = None\n+user = contextvars.ContextVar('user')\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "single": {
+        "seconds": 0.6835539370076731,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "e05b32e5883dc79b72017199cb0540fe409f5cc5",
+            "bytes": 865,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_service.py",
+                "line": 8,
+                "message": ">       assert asyncio.run(run()) == [1, 2]\nE       assert [2, 2] == [1, 2]\nE         At index 0 diff: 2 != 1\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "e05b32e5883dc79b72017199cb0540fe409f5cc5",
+            "bytes": 976,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "service.py",
+                "line": 4,
+                "message": ">       assert asyncio.run(run()) == [1, 2]\n\nin run\ndebug      = None\nloop_factory = None\nmain       = <coroutine object run at 0x7c24b435e7a0>\nrunner     = <asyncio.runners.Runner object at 0x7c24b438d160>\nin run\ncontext    = <_contextvars.Context object at 0x7c24b4f33bc0>\ncoro       = <coroutine object run at 0x7c24b435e7a0>\nself       = <asyncio.runners.Runner object at 0x7c24b438d160>\nsigint_handler = functools.partial(<bound method Runner._on_sigint of <asyncio.runners.Runner object at 0x7c24b438d160>>, main_task=<Ta.../tmp/harness_get2r9iz/attempt/test_service.py:4> exception=AttributeError(\"'NoneType' object has no attribute 'set'\")>)\ntask       = <Task finished name='Task-1' coro=<run() done, defined at /tmp/harness_get2r9iz/attempt/test_service.py:4> exception=AttributeError(\"'NoneType' object has no attribute 'set'\")>\nin run_until_complete\nfuture     = <Task finished name='Task-1' coro=<run() done, defined at /tmp/harness_get2r9iz/attempt/test_service.py:4> exception=AttributeError(\"'NoneType' object has no attribute 'set'\")>\nnew_task   = False\nself       = <_UnixSelectorEventLoop running=False closed=True debug=False>\nin run\nuid = 1\n>       session.user.set(uid)\nE       AttributeError: 'NoneType' object has no attribute 'set'\nuid        = 1\nAttributeError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "e05b32e5883dc79b72017199cb0540fe409f5cc5",
+            "bytes": 1070,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/service.py b/service.py\nindex 5018a72..86c3d39 100644\n--- a/service.py\n+++ b/service.py\n@@ -1,6 +1,6 @@\n import asyncio, session\n \n async def handle(uid):\n-    session.user = uid\n+    session.user.set(uid)\n     await asyncio.sleep(0)\n-    return session.user\n+    return session.user.get()\ndiff --git a/session.py b/session.py\nindex 0d8b496..c064c46 100644\n--- a/session.py\n+++ b/session.py\n@@ -1,3 +1,3 @@\n import contextvars\n \n-user = None\n+user = contextvars.ContextVar('user')\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "callbacks",
+      "worktree_ms": 5.2262929966673255,
+      "single": {
+        "seconds": 0.6857521990314126,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "5a12ae3d610637e8d49c80842cd48166a801bc63",
+            "bytes": 808,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/jobs.py b/jobs.py\nindex 1fd7cbe..59578d3 100644\n--- a/jobs.py\n+++ b/jobs.py\n@@ -1,2 +1,2 @@\n def jobs(items):\n-    return [lambda: x for x in items]\n+    return [lambda x=x: x for x in items]\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "5a12ae3d610637e8d49c80842cd48166a801bc63",
+            "bytes": 808,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/jobs.py b/jobs.py\nindex 1fd7cbe..59578d3 100644\n--- a/jobs.py\n+++ b/jobs.py\n@@ -1,2 +1,2 @@\n def jobs(items):\n-    return [lambda: x for x in items]\n+    return [lambda x=x: x for x in items]\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "5a12ae3d610637e8d49c80842cd48166a801bc63",
+            "bytes": 808,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/jobs.py b/jobs.py\nindex 1fd7cbe..59578d3 100644\n--- a/jobs.py\n+++ b/jobs.py\n@@ -1,2 +1,2 @@\n def jobs(items):\n-    return [lambda: x for x in items]\n+    return [lambda x=x: x for x in items]\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "full": {
+        "seconds": 0.6872485550120473,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "5a12ae3d610637e8d49c80842cd48166a801bc63",
+            "bytes": 1020,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/jobs.py b/jobs.py\nindex 1fd7cbe..59578d3 100644\n--- a/jobs.py\n+++ b/jobs.py\n@@ -1,2 +1,2 @@\n def jobs(items):\n-    return [lambda: x for x in items]\n+    return [lambda x=x: x for x in items]\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "5a12ae3d610637e8d49c80842cd48166a801bc63",
+            "bytes": 1020,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/jobs.py b/jobs.py\nindex 1fd7cbe..59578d3 100644\n--- a/jobs.py\n+++ b/jobs.py\n@@ -1,2 +1,2 @@\n def jobs(items):\n-    return [lambda: x for x in items]\n+    return [lambda x=x: x for x in items]\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "5a12ae3d610637e8d49c80842cd48166a801bc63",
+            "bytes": 1020,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/jobs.py b/jobs.py\nindex 1fd7cbe..59578d3 100644\n--- a/jobs.py\n+++ b/jobs.py\n@@ -1,2 +1,2 @@\n def jobs(items):\n-    return [lambda: x for x in items]\n+    return [lambda x=x: x for x in items]\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "utf8",
+      "worktree_ms": 5.228075082413852,
+      "full": {
+        "seconds": 1.1118428830523044,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "e2d2eb3304c0e17d31eda47f635bf8715838bc97",
+            "bytes": 3260,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_frames.py",
+                "line": 6,
+                "message": ">       assert unpack(pack('\u03c0') + b'x') == '\u03c0'\nE       AssertionError: assert '\u00cf\\x80' == '\u03c0'\nE         - \u03c0\nE         + \u00cf\u0080\nAssertionError"
+              },
+              {
+                "status": 1,
+                "file": "test_frames.py",
+                "line": 6,
+                "message": ">       assert unpack(pack('\u03c0') + b'x') == '\u03c0'\nE       AssertionError: assert '\u00cf\\x80' == '\u03c0'\nE         - \u03c0\nE         + \u00cf\u0080\nAssertionError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/packer.py b/packer.py\nindex 132a8b1..bacf6c3 100644\n--- a/packer.py\n+++ b/packer.py\n@@ -1,3 +1,3 @@\n def pack(text):\n     data = text.encode()\n-    return bytes([len(text)]) + data\n+    return bytes([len(data)]) + data\ndiff --git a/unpacker.py b/unpacker.py\nindex a6c1fda..a6fc15b 100644\n--- a/unpacker.py\n+++ b/unpacker.py\n@@ -1,3 +1,3 @@\n def unpack(frame):\n     size = frame[0]\n-    return frame[1:1 + size].decode('latin1')\n+    return frame[1:1 + size].decode('utf8')\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "e2d2eb3304c0e17d31eda47f635bf8715838bc97",
+            "bytes": 2310,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_frames.py",
+                "line": 5,
+                "message": ">       assert pack('\u03c0') == bytes([2, 207, 128])\nE       AssertionError: assert b'\\x01\\xcf\\x80' == b'\\x02\\xcf\\x80'\nE         At index 0 diff: b'\\x01' != b'\\x02'\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "diff --git a/packer.py b/packer.py\nindex 132a8b1..bacf6c3 100644\n--- a/packer.py\n+++ b/packer.py\n@@ -1,3 +1,3 @@\n def pack(text):\n     data = text.encode()\n-    return bytes([len(text)]) + data\n+    return bytes([len(data)]) + data\ndiff --git a/unpacker.py b/unpacker.py\nindex a6c1fda..a6fc15b 100644\n--- a/unpacker.py\n+++ b/unpacker.py\n@@ -1,3 +1,3 @@\n def unpack(frame):\n     size = frame[0]\n-    return frame[1:1 + size].decode('latin1')\n+    return frame[1:1 + size].decode('utf8')\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "e2d2eb3304c0e17d31eda47f635bf8715838bc97",
+            "bytes": 1308,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/packer.py b/packer.py\nindex 132a8b1..bacf6c3 100644\n--- a/packer.py\n+++ b/packer.py\n@@ -1,3 +1,3 @@\n def pack(text):\n     data = text.encode()\n-    return bytes([len(text)]) + data\n+    return bytes([len(data)]) + data\ndiff --git a/unpacker.py b/unpacker.py\nindex a6c1fda..a6fc15b 100644\n--- a/unpacker.py\n+++ b/unpacker.py\n@@ -1,3 +1,3 @@\n def unpack(frame):\n     size = frame[0]\n-    return frame[1:1 + size].decode('latin1')\n+    return frame[1:1 + size].decode('utf8')\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "single": {
+        "seconds": 0.683264316059649,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "e2d2eb3304c0e17d31eda47f635bf8715838bc97",
+            "bytes": 931,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_frames.py",
+                "line": 6,
+                "message": ">       assert unpack(pack('\u03c0') + b'x') == '\u03c0'\nE       AssertionError: assert '\u00cf\\x80' == '\u03c0'\nE         - \u03c0\nE         + \u00cf\u0080\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "e2d2eb3304c0e17d31eda47f635bf8715838bc97",
+            "bytes": 949,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_frames.py",
+                "line": 5,
+                "message": ">       assert pack('\u03c0') == bytes([2, 207, 128])\nE       AssertionError: assert b'\\x01\\xcf\\x80' == b'\\x02\\xcf\\x80'\nE         At index 0 diff: b'\\x01' != b'\\x02'\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "e2d2eb3304c0e17d31eda47f635bf8715838bc97",
+            "bytes": 1066,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/packer.py b/packer.py\nindex 132a8b1..bacf6c3 100644\n--- a/packer.py\n+++ b/packer.py\n@@ -1,3 +1,3 @@\n def pack(text):\n     data = text.encode()\n-    return bytes([len(text)]) + data\n+    return bytes([len(data)]) + data\ndiff --git a/unpacker.py b/unpacker.py\nindex a6c1fda..a6fc15b 100644\n--- a/unpacker.py\n+++ b/unpacker.py\n@@ -1,3 +1,3 @@\n def unpack(frame):\n     size = frame[0]\n-    return frame[1:1 + size].decode('latin1')\n+    return frame[1:1 + size].decode('utf8')\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "config",
+      "worktree_ms": 5.306888953782618,
+      "single": {
+        "seconds": 0.6913239019922912,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "5e87710b52022083a08ca136501816c3b45f4c6a",
+            "bytes": 819,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_config.py",
+                "line": 4,
+                "message": ">       assert parse(' url =a=b') == {'url': 'a=b'}\nE       AssertionError: assert {' url ': 'a=b'} == {'url': 'a=b'}\nE         Left contains 1 more item:\nE         {' url ': 'a=b'}\nE         Right contains 1 more item:\nE         {'url': 'a=b'}\nE         Use -v to get more diff\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "5e87710b52022083a08ca136501816c3b45f4c6a",
+            "bytes": 818,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "config.py",
+                "line": 4,
+                "message": ">       assert parse(' url =a=b') == {'url': 'a=b'}\n\nline = ' url =a=b'\n>       key, value = fields(line)\nE       ValueError: too many values to unpack (expected 2, got 3)\nline       = ' url =a=b'\nValueError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "5e87710b52022083a08ca136501816c3b45f4c6a",
+            "bytes": 918,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/config.py b/config.py\nindex 8a42c87..62ee3b4 100644\n--- a/config.py\n+++ b/config.py\n@@ -2,4 +2,4 @@ from fields import fields\n \n def parse(line):\n     key, value = fields(line)\n-    return {key: value}\n+    return {key.strip(): value}\ndiff --git a/fields.py b/fields.py\nindex 1f1478f..782e5b9 100644\n--- a/fields.py\n+++ b/fields.py\n@@ -1,2 +1,2 @@\n def fields(line):\n-    return line.split('=')\n+    return line.split('=', 1)\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "full": {
+        "seconds": 1.0704449709737673,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "5e87710b52022083a08ca136501816c3b45f4c6a",
+            "bytes": 3378,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_config.py",
+                "line": 4,
+                "message": ">       assert parse(' url =a=b') == {'url': 'a=b'}\nE       AssertionError: assert {' url ': 'a=b'} == {'url': 'a=b'}\nE         Left contains 1 more item:\nE         {' url ': 'a=b'}\nE         Right contains 1 more item:\nE         {'url': 'a=b'}\nE         Use -v to get more diff\nAssertionError"
+              },
+              {
+                "status": 1,
+                "file": "test_config.py",
+                "line": 4,
+                "message": ">       assert parse(' url =a=b') == {'url': 'a=b'}\nE       AssertionError: assert {' url ': 'a=b'} == {'url': 'a=b'}\nE         Left contains 1 more item:\nE         {' url ': 'a=b'}\nE         Right contains 1 more item:\nE         {'url': 'a=b'}\nE         Use -v to get more diff\nAssertionError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/config.py b/config.py\nindex 8a42c87..62ee3b4 100644\n--- a/config.py\n+++ b/config.py\n@@ -2,4 +2,4 @@ from fields import fields\n \n def parse(line):\n     key, value = fields(line)\n-    return {key: value}\n+    return {key.strip(): value}\ndiff --git a/fields.py b/fields.py\nindex 1f1478f..782e5b9 100644\n--- a/fields.py\n+++ b/fields.py\n@@ -1,2 +1,2 @@\n def fields(line):\n-    return line.split('=')\n+    return line.split('=', 1)\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "5e87710b52022083a08ca136501816c3b45f4c6a",
+            "bytes": 2175,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "config.py",
+                "line": 4,
+                "message": ">       assert parse(' url =a=b') == {'url': 'a=b'}\n\nline = ' url =a=b'\n>       key, value = fields(line)\nE       ValueError: too many values to unpack (expected 2, got 3)\nline       = ' url =a=b'\nValueError"
+              }
+            ],
+            "patch": "diff --git a/config.py b/config.py\nindex 8a42c87..62ee3b4 100644\n--- a/config.py\n+++ b/config.py\n@@ -2,4 +2,4 @@ from fields import fields\n \n def parse(line):\n     key, value = fields(line)\n-    return {key: value}\n+    return {key.strip(): value}\ndiff --git a/fields.py b/fields.py\nindex 1f1478f..782e5b9 100644\n--- a/fields.py\n+++ b/fields.py\n@@ -1,2 +1,2 @@\n def fields(line):\n-    return line.split('=')\n+    return line.split('=', 1)\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "5e87710b52022083a08ca136501816c3b45f4c6a",
+            "bytes": 1242,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/config.py b/config.py\nindex 8a42c87..62ee3b4 100644\n--- a/config.py\n+++ b/config.py\n@@ -2,4 +2,4 @@ from fields import fields\n \n def parse(line):\n     key, value = fields(line)\n-    return {key: value}\n+    return {key.strip(): value}\ndiff --git a/fields.py b/fields.py\nindex 1f1478f..782e5b9 100644\n--- a/fields.py\n+++ b/fields.py\n@@ -1,2 +1,2 @@\n def fields(line):\n-    return line.split('=')\n+    return line.split('=', 1)\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "suffix",
+      "worktree_ms": 5.691794911399484,
+      "full": {
+        "seconds": 0.6846662070602179,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "c977a661ab35d980b85f5c0e0a1a8fa42db9e344",
+            "bytes": 986,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/names.py b/names.py\nindex 2b89794..ffc4baa 100644\n--- a/names.py\n+++ b/names.py\n@@ -1,2 +1,2 @@\n def stem(name):\n-    return name.rstrip('.csv')\n+    return name.removesuffix('.csv')\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "c977a661ab35d980b85f5c0e0a1a8fa42db9e344",
+            "bytes": 986,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/names.py b/names.py\nindex 2b89794..ffc4baa 100644\n--- a/names.py\n+++ b/names.py\n@@ -1,2 +1,2 @@\n def stem(name):\n-    return name.rstrip('.csv')\n+    return name.removesuffix('.csv')\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "c977a661ab35d980b85f5c0e0a1a8fa42db9e344",
+            "bytes": 986,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/names.py b/names.py\nindex 2b89794..ffc4baa 100644\n--- a/names.py\n+++ b/names.py\n@@ -1,2 +1,2 @@\n def stem(name):\n-    return name.rstrip('.csv')\n+    return name.removesuffix('.csv')\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "single": {
+        "seconds": 0.6809983589919284,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "c977a661ab35d980b85f5c0e0a1a8fa42db9e344",
+            "bytes": 832,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/names.py b/names.py\nindex 2b89794..ffc4baa 100644\n--- a/names.py\n+++ b/names.py\n@@ -1,2 +1,2 @@\n def stem(name):\n-    return name.rstrip('.csv')\n+    return name.removesuffix('.csv')\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "c977a661ab35d980b85f5c0e0a1a8fa42db9e344",
+            "bytes": 832,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/names.py b/names.py\nindex 2b89794..ffc4baa 100644\n--- a/names.py\n+++ b/names.py\n@@ -1,2 +1,2 @@\n def stem(name):\n-    return name.rstrip('.csv')\n+    return name.removesuffix('.csv')\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "c977a661ab35d980b85f5c0e0a1a8fa42db9e344",
+            "bytes": 832,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/names.py b/names.py\nindex 2b89794..ffc4baa 100644\n--- a/names.py\n+++ b/names.py\n@@ -1,2 +1,2 @@\n def stem(name):\n-    return name.rstrip('.csv')\n+    return name.removesuffix('.csv')\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "snapshot",
+      "worktree_ms": 5.945330951362848,
+      "single": {
+        "seconds": 0.6923270450206473,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "21f952aa1a73dc4d015c3a83b320eb5e20eb56fe",
+            "bytes": 857,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_game.py",
+                "line": 5,
+                "message": ">       assert before == [[0, 0], [0, 0]]\nE       assert [[1, 0], [0, 0]] == [[0, 0], [0, 0]]\nE         At index 0 diff: [1, 0] != [0, 0]\nE         Use -v to get more diff\nafter      = [[1, 0], [0, 0]]\nbefore     = [[1, 0], [0, 0]]\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "21f952aa1a73dc4d015c3a83b320eb5e20eb56fe",
+            "bytes": 861,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_game.py",
+                "line": 6,
+                "message": ">       assert after == [[1, 0], [0, 0]]\nE       assert [[1, 0], [1, 0]] == [[1, 0], [0, 0]]\nE         At index 1 diff: [1, 0] != [0, 0]\nE         Use -v to get more diff\nafter      = [[1, 0], [1, 0]]\nbefore     = [[0, 0], [0, 0]]\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "21f952aa1a73dc4d015c3a83b320eb5e20eb56fe",
+            "bytes": 967,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/board.py b/board.py\nindex c16eaba..0e70867 100644\n--- a/board.py\n+++ b/board.py\n@@ -1,2 +1,2 @@\n def create(n):\n-    return [[0] * n] * n\n+    return [[0] * n for _ in range(n)]\ndiff --git a/game.py b/game.py\nindex 6b79727..dd1b054 100644\n--- a/game.py\n+++ b/game.py\n@@ -2,6 +2,6 @@ from board import create\n \n def play(n):\n     cells = create(n)\n-    before = cells.copy()\n+    before = [row.copy() for row in cells]\n     cells[0][0] = 1\n     return before, cells\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "full": {
+        "seconds": 1.0571643440052867,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "21f952aa1a73dc4d015c3a83b320eb5e20eb56fe",
+            "bytes": 3333,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_game.py",
+                "line": 5,
+                "message": ">       assert before == [[0, 0], [0, 0]]\nE       assert [[1, 0], [0, 0]] == [[0, 0], [0, 0]]\nE         At index 0 diff: [1, 0] != [0, 0]\nE         Use -v to get more diff\nafter      = [[1, 0], [0, 0]]\nbefore     = [[1, 0], [0, 0]]\nAssertionError"
+              },
+              {
+                "status": 1,
+                "file": "test_game.py",
+                "line": 5,
+                "message": ">       assert before == [[0, 0], [0, 0]]\nE       assert [[1, 0], [0, 0]] == [[0, 0], [0, 0]]\nE         At index 0 diff: [1, 0] != [0, 0]\nE         Use -v to get more diff\nafter      = [[1, 0], [0, 0]]\nbefore     = [[1, 0], [0, 0]]\nAssertionError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/board.py b/board.py\nindex c16eaba..0e70867 100644\n--- a/board.py\n+++ b/board.py\n@@ -1,2 +1,2 @@\n def create(n):\n-    return [[0] * n] * n\n+    return [[0] * n for _ in range(n)]\ndiff --git a/game.py b/game.py\nindex 6b79727..dd1b054 100644\n--- a/game.py\n+++ b/game.py\n@@ -2,6 +2,6 @@ from board import create\n \n def play(n):\n     cells = create(n)\n-    before = cells.copy()\n+    before = [row.copy() for row in cells]\n     cells[0][0] = 1\n     return before, cells\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "21f952aa1a73dc4d015c3a83b320eb5e20eb56fe",
+            "bytes": 2251,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_game.py",
+                "line": 6,
+                "message": ">       assert after == [[1, 0], [0, 0]]\nE       assert [[1, 0], [1, 0]] == [[1, 0], [0, 0]]\nE         At index 1 diff: [1, 0] != [0, 0]\nE         Use -v to get more diff\nafter      = [[1, 0], [1, 0]]\nbefore     = [[0, 0], [0, 0]]\nAssertionError"
+              }
+            ],
+            "patch": "diff --git a/board.py b/board.py\nindex c16eaba..0e70867 100644\n--- a/board.py\n+++ b/board.py\n@@ -1,2 +1,2 @@\n def create(n):\n-    return [[0] * n] * n\n+    return [[0] * n for _ in range(n)]\ndiff --git a/game.py b/game.py\nindex 6b79727..dd1b054 100644\n--- a/game.py\n+++ b/game.py\n@@ -2,6 +2,6 @@ from board import create\n \n def play(n):\n     cells = create(n)\n-    before = cells.copy()\n+    before = [row.copy() for row in cells]\n     cells[0][0] = 1\n     return before, cells\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "21f952aa1a73dc4d015c3a83b320eb5e20eb56fe",
+            "bytes": 1247,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/board.py b/board.py\nindex c16eaba..0e70867 100644\n--- a/board.py\n+++ b/board.py\n@@ -1,2 +1,2 @@\n def create(n):\n-    return [[0] * n] * n\n+    return [[0] * n for _ in range(n)]\ndiff --git a/game.py b/game.py\nindex 6b79727..dd1b054 100644\n--- a/game.py\n+++ b/game.py\n@@ -2,6 +2,6 @@ from board import create\n \n def play(n):\n     cells = create(n)\n-    before = cells.copy()\n+    before = [row.copy() for row in cells]\n     cells[0][0] = 1\n     return before, cells\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "missing",
+      "worktree_ms": 5.2921309834346175,
+      "full": {
+        "seconds": 1.1695174949709326,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "5668a2e27af8904d80c52f209fbe9a13e3468d72",
+            "bytes": 3063,
+            "cycles": 1,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_counts.py",
+                "line": 4,
+                "message": ">       assert count({'x': 0}, 'x', 9) == 0\nE       AssertionError: assert 9 == 0\nE        +  where 9 = count({'x': 0}, 'x', 9)\nAssertionError"
+              },
+              {
+                "status": 1,
+                "file": "test_counts.py",
+                "line": 4,
+                "message": ">       assert count({'x': 0}, 'x', 9) == 0\nE       AssertionError: assert 9 == 0\nE        +  where 9 = count({'x': 0}, 'x', 9)\nAssertionError",
+                "hint": "Repeated failure. Reconsider the boundary or caller and change strategy."
+              }
+            ],
+            "patch": "diff --git a/counts.py b/counts.py\nindex 8e2535e..811a963 100644\n--- a/counts.py\n+++ b/counts.py\n@@ -2,4 +2,4 @@ from lookup import load\n \n def count(cache, key, default):\n     n = load(cache, key)\n-    return n or default\n+    return default if n is None else n\ndiff --git a/lookup.py b/lookup.py\nindex 1a14ae7..71c7b97 100644\n--- a/lookup.py\n+++ b/lookup.py\n@@ -1,2 +1,2 @@\n def load(cache, key):\n-    return cache.get(key) or None\n+    return cache.get(key)\n",
+            "iterations": 3
+          },
+          {
+            "attempt": 1,
+            "revision": "5668a2e27af8904d80c52f209fbe9a13e3468d72",
+            "bytes": 2113,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_counts.py",
+                "line": 4,
+                "message": ">       assert count({'x': 0}, 'x', 9) == 0\nE       AssertionError: assert 9 == 0\nE        +  where 9 = count({'x': 0}, 'x', 9)\nAssertionError"
+              }
+            ],
+            "patch": "diff --git a/counts.py b/counts.py\nindex 8e2535e..811a963 100644\n--- a/counts.py\n+++ b/counts.py\n@@ -2,4 +2,4 @@ from lookup import load\n \n def count(cache, key, default):\n     n = load(cache, key)\n-    return n or default\n+    return default if n is None else n\ndiff --git a/lookup.py b/lookup.py\nindex 1a14ae7..71c7b97 100644\n--- a/lookup.py\n+++ b/lookup.py\n@@ -1,2 +1,2 @@\n def load(cache, key):\n-    return cache.get(key) or None\n+    return cache.get(key)\n",
+            "iterations": 2
+          },
+          {
+            "attempt": 2,
+            "revision": "5668a2e27af8904d80c52f209fbe9a13e3468d72",
+            "bytes": 1241,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/counts.py b/counts.py\nindex 8e2535e..811a963 100644\n--- a/counts.py\n+++ b/counts.py\n@@ -2,4 +2,4 @@ from lookup import load\n \n def count(cache, key, default):\n     n = load(cache, key)\n-    return n or default\n+    return default if n is None else n\ndiff --git a/lookup.py b/lookup.py\nindex 1a14ae7..71c7b97 100644\n--- a/lookup.py\n+++ b/lookup.py\n@@ -1,2 +1,2 @@\n def load(cache, key):\n-    return cache.get(key) or None\n+    return cache.get(key)\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "single": {
+        "seconds": 0.761236485093832,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "5668a2e27af8904d80c52f209fbe9a13e3468d72",
+            "bytes": 847,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_counts.py",
+                "line": 4,
+                "message": ">       assert count({'x': 0}, 'x', 9) == 0\nE       AssertionError: assert 9 == 0\nE        +  where 9 = count({'x': 0}, 'x', 9)\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "5668a2e27af8904d80c52f209fbe9a13e3468d72",
+            "bytes": 850,
+            "cycles": 0,
+            "failures": [
+              {
+                "status": 1,
+                "file": "test_counts.py",
+                "line": 4,
+                "message": ">       assert count({'x': 0}, 'x', 9) == 0\nE       AssertionError: assert 9 == 0\nE        +  where 9 = count({'x': 0}, 'x', 9)\nAssertionError"
+              }
+            ],
+            "patch": "",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "5668a2e27af8904d80c52f209fbe9a13e3468d72",
+            "bytes": 953,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/counts.py b/counts.py\nindex 8e2535e..811a963 100644\n--- a/counts.py\n+++ b/counts.py\n@@ -2,4 +2,4 @@ from lookup import load\n \n def count(cache, key, default):\n     n = load(cache, key)\n-    return n or default\n+    return default if n is None else n\ndiff --git a/lookup.py b/lookup.py\nindex 1a14ae7..71c7b97 100644\n--- a/lookup.py\n+++ b/lookup.py\n@@ -1,2 +1,2 @@\n def load(cache, key):\n-    return cache.get(key) or None\n+    return cache.get(key)\n",
+            "iterations": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "bins",
+      "worktree_ms": 5.978979985229671,
+      "single": {
+        "seconds": 0.7507445380324498,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "a913e7fe2a4e5841f8df929a9e76ab5f91fbfc41",
+            "bytes": 869,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/buckets.py b/buckets.py\nindex b072307..c48c00a 100644\n--- a/buckets.py\n+++ b/buckets.py\n@@ -1,2 +1,2 @@\n def bucket(value, width):\n-    return int(value / width)\n+    return value // width\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "a913e7fe2a4e5841f8df929a9e76ab5f91fbfc41",
+            "bytes": 869,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/buckets.py b/buckets.py\nindex b072307..c48c00a 100644\n--- a/buckets.py\n+++ b/buckets.py\n@@ -1,2 +1,2 @@\n def bucket(value, width):\n-    return int(value / width)\n+    return value // width\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "a913e7fe2a4e5841f8df929a9e76ab5f91fbfc41",
+            "bytes": 869,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/buckets.py b/buckets.py\nindex b072307..c48c00a 100644\n--- a/buckets.py\n+++ b/buckets.py\n@@ -1,2 +1,2 @@\n def bucket(value, width):\n-    return int(value / width)\n+    return value // width\n",
+            "iterations": 1
+          }
+        ]
+      },
+      "full": {
+        "seconds": 0.7498952699825168,
+        "rows": [
+          {
+            "attempt": 0,
+            "revision": "a913e7fe2a4e5841f8df929a9e76ab5f91fbfc41",
+            "bytes": 1014,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/buckets.py b/buckets.py\nindex b072307..c48c00a 100644\n--- a/buckets.py\n+++ b/buckets.py\n@@ -1,2 +1,2 @@\n def bucket(value, width):\n-    return int(value / width)\n+    return value // width\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 1,
+            "revision": "a913e7fe2a4e5841f8df929a9e76ab5f91fbfc41",
+            "bytes": 1014,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/buckets.py b/buckets.py\nindex b072307..c48c00a 100644\n--- a/buckets.py\n+++ b/buckets.py\n@@ -1,2 +1,2 @@\n def bucket(value, width):\n-    return int(value / width)\n+    return value // width\n",
+            "iterations": 1
+          },
+          {
+            "attempt": 2,
+            "revision": "a913e7fe2a4e5841f8df929a9e76ab5f91fbfc41",
+            "bytes": 1014,
+            "cycles": 0,
+            "failures": [],
+            "patch": "diff --git a/buckets.py b/buckets.py\nindex b072307..c48c00a 100644\n--- a/buckets.py\n+++ b/buckets.py\n@@ -1,2 +1,2 @@\n def bucket(value, width):\n-    return int(value / width)\n+    return value // width\n",
+            "iterations": 1
+          }
+        ]
+      }
+    }
+  ],
+  "pytest": "9.0.2",
+  "workers": 2,
+  "memory_mib": 512,
+  "cpu_seconds": 15,
+  "timeout": 30,
+  "ram_bytes": 8180113408,
+  "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+  "summary": {
+    "single": {
+      "tasks": 15,
+      "pass1": 0.4,
+      "pass3": 1.0,
+      "cycles": 0,
+      "test_rounds": 45,
+      "mean_winner_iterations": 1.0,
+      "json_bytes": 40015,
+      "estimated_tokens_per_solve": 666.9166666666666,
+      "seconds": 10.421238945331424
+    },
+    "full": {
+      "tasks": 15,
+      "pass1": 1.0,
+      "pass3": 1.0,
+      "cycles": 9,
+      "test_rounds": 72,
+      "mean_winner_iterations": 2.2,
+      "json_bytes": 79083,
+      "estimated_tokens_per_solve": 1318.05,
+      "seconds": 14.003148917807266
+    }
+  },
+  "median_ms": 5.2921309834346175,
+  "passed": true
+}

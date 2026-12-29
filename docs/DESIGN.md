@@ -45,3 +45,18 @@ Substeps may use letter suffixes. Benchmark both single-shot and feedback modes 
 ## Capacity estimate
 
 Local inspection on 2026-12-30 found an i7-10750H, affinity 0–11, 7.6 GiB RAM, about 2.8 GiB available, 43 GiB swap mostly used, 3.9 GiB tmpfs /tmp, ext4 workspace and no leaf memory.max cap. Plan for two test leaders at 512 MiB virtual each plus Python controllers, indexes, descendants and two copies of tracked files. Example 25 MiB checkout needs about 50 MiB for two copies before caches. This estimate excludes the shared object store. Avoid large repos on a small tmpfs. Actual measurements follow in perf/.
+
+## Delivery review at 119b9a9
+
+All six milestones shipped. The [evidence log](RESUME.md) links the lettered steps and follow-up fixes in commit order. The [acceptance report](PERFORMANCE.md) records outcomes and failure experiments.
+
+| Invariant | Evidence and remaining limit |
+|---|---|
+| I1 | Dirty and staged edits survived, fixture host snapshots and registration lists matched. No guarantee against hostile writes outside a checkout. |
+| I2 | Runner tests enforced CPU, memory and wall limits and verified PID disappearance on normal, timeout and interrupted paths. Ctrl-C may wait for the remaining test deadline. |
+| I3 | Unicode budget and selected spans passed. Map uses inbound degree, omits oversized entries and approximates import resolution. Calls record syntactic caller and callee names. |
+| I4 | Counted hunks, unique line anchors, symlinks, invalid second files and Git round trips passed. Full validation precedes writes. A failed command discards the tree. |
+| I5 | Test deletion during execution, debug call replacement, empty patches and protected paths were rejected. Conventional paths and syntax checks cannot prove semantic correctness. |
+| I6 | Barrier proved overlap. Timeout of one provider did not erase a peer success. Repeated failures produced hints and a new checkout. Both paired runs caught nine cycles. |
+
+The model boundary accepts local CLI adapters and a chat-completions HTTP adapter. The transport test uses a stand-in. Benchmarking a live provider, more languages and stronger OS isolation are separate future investigations.
