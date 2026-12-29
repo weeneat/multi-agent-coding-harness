@@ -1,10 +1,10 @@
+import json
 import os
 import signal
 import subprocess
 import sys
 from tempfile import TemporaryFile
 
-import json
 
 BOOT = """
 import os, resource, sys

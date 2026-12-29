@@ -21,3 +21,12 @@ class Limits(TestCase):
             code, pid = run(".", [sys.executable, "-c", spawn + tail], timeout=0.3)
             self.assertEqual(code, expected)
             self.assertFalse(Path("/proc", str(int(pid))).exists())
+
+    def test_cpu(self):
+        import signal
+        code, _ = run(".", [sys.executable, "-c", "while True: pass"], cpu=1, timeout=8)
+        self.assertEqual(code, -signal.SIGKILL)
+
+    def test_output(self):
+        command = [sys.executable, "-c", "print('a' * 100000 + 'end')"]
+        self.assertEqual(run(".", command), (0, "a" * 65532 + "end\n"))
