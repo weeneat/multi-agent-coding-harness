@@ -66,3 +66,20 @@ class Bench(TestCase):
         from code_harness.bench.__main__ import main
         with self.assertRaises(SystemExit):
             main(["no-such-bug"])
+
+    def test_limit(self):
+        import json
+        from contextlib import redirect_stdout
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from code_harness.bench import __main__ as cli
+
+        row = dict(patch="ok", attempt=1, iterations=1, cycles=0, bytes=40)
+        mode = dict(rows=[row] * 3, seconds=1)
+        fake = dict(single=mode, full=mode, worktree_ms=150)
+        with TemporaryDirectory() as folder, redirect_stdout(None):
+            with patch.object(cli, "evaluate", return_value=fake):
+                self.assertEqual(cli.main(["pages"], Path(folder)), 1)
+            report, = Path(folder).glob("subset-*.json")
+            self.assertFalse(json.loads(report.read_text())["passed"])

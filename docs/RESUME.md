@@ -95,3 +95,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W1-01b](perf/039-w1-01b.md) sandbox: verify staged host edits survive Git overrides. tests.test_tree.Isolation.test_staged passed, median 21.2354 ms locally including checks. Full suite 42 passed.
 
 - 2026-12-30 [W1-02d](perf/040-w1-02d.md) runner: let the supervisor clean up after Ctrl-C. tests.test_runner.Limits.test_interrupt passed, median 696.1689 ms locally including checks. Full suite 43 passed.
+
+- 2026-12-30 [W6-04b](perf/041-w6-04b.md) bench: record runtime conditions and enforce timing failures. tests.test_bench.Bench.test_limit passed, median 3.7375 ms locally including checks. Full suite 44 passed.
