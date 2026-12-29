@@ -31,15 +31,34 @@ def anchor(text, old, new, path):
     return "".join(lines[:start] + [new] + lines[end:])
 
 
-def replace(root, path, old, new):
-    target = source(root, path)
-    updated = anchor(target.read_text(), old, new, path)
-    compile(updated, path, "exec")
-    target.write_text(updated)
+def apply(root, edits):
+    if not isinstance(edits, list) or not edits:
+        raise ValueError("expected nonempty edit list")
+    originals, pending = {}, {}
+    for edit in edits:
+        if not isinstance(edit, dict) or edit.keys() != {"path", "old", "new"}:
+            raise ValueError("each edit requires path, old, new")
+        path = edit["path"]
+        if not isinstance(path, str):
+            raise ValueError("expected a path string")
+        target = source(root, path)
+        if target not in pending:
+            originals[target] = target.read_bytes()
+            pending[target] = originals[target].decode()
+        pending[target] = anchor(pending[target], edit["old"], edit["new"], path)
+    for target, text in pending.items():
+        compile(text, str(target), "exec")
+    try:
+        for target, text in pending.items():
+            target.write_text(text)
+    except OSError:
+        for target, data in originals.items():
+            target.write_bytes(data)
+        raise
 
 
 def repair(repo, edit, command):
     with checkout(repo) as tree:
-        replace(tree, **edit)
+        apply(tree, [edit])
         code, log = run(tree, command)
         return code, log if code else git(tree, "diff", "HEAD")

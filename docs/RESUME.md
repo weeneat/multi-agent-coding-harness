@@ -33,3 +33,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W2-02b](perf/008-w2-02b.md) index: bound the map and select exact definition slices. tests.test_index.Graph.test_budget passed, median 8.2708 ms locally including checks. Full suite 9 passed.
 
 - 2026-12-30 [W3-01a](perf/009-w3-01a.md) editor: match shifted lines and reject ambiguous anchors. tests.test_edit.Edit.test_anchor passed, median 7.479 ms locally including checks. Full suite 10 passed.
+
+- 2026-12-30 [W3-01b](perf/010-w3-01b.md) editor: validate whole batches before writing. tests.test_edit.Edit.test_batch passed, median 14.8111 ms locally including checks. Full suite 11 passed.

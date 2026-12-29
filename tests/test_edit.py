@@ -24,3 +24,20 @@ class Edit(Repo):
         for text in ("a\na  \n", "  a", "alpha"):
             with self.assertRaisesRegex(ValueError, "p: expected one match"):
                 anchor(text, "a", "b", "p")
+
+    def test_batch(self):
+        from code_harness.editor import apply
+        from code_harness.sandbox import git
+
+        (self.repo / "b.py").write_text("b = 1")
+        (self.repo / "link.py").symlink_to("a.py")
+        git(self.repo, "add", ".")
+        first = dict(path="a.py", old="x = 0", new="x = 1")
+        second = dict(path="b.py", old="b = 1", new="b =")
+        with self.assertRaises(SyntaxError):
+            apply(self.repo, [first, second])
+        self.assertEqual((self.repo / "a.py").read_text(), "x = 0\n")
+        with self.assertRaises(ValueError):
+            apply(self.repo, [dict(first, path="link.py")])
+        apply(self.repo, [first, dict(second, new="b = 2")])
+        self.assertEqual((self.repo / "b.py").read_text(), "b = 2")
