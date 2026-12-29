@@ -77,3 +77,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W6-02a](perf/030-w6-02a.md) bench: materialize clean seeded Git repositories. tests.test_bench.Bench.test_seed passed, median 25.2986 ms locally including checks. Full suite 32 passed.
 
 - 2026-12-30 [W6-02b](perf/031-w6-02b.md) bench: replay identical first proposals with and without feedback. tests.test_bench.Bench.test_script passed, median 80.6642 ms locally including checks. Full suite 33 passed.
+
+- 2026-12-30 [W6-02c](perf/032-w6-02c.md) bench: require red seeds and independent reference patches. tests.test_bench.Bench.test_oracle passed, median 624.2708 ms locally including checks. Full suite 34 passed.

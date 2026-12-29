@@ -30,3 +30,13 @@ class Bench(TestCase):
 
             rows = compete(repo, issue, ["true"], lambda _: coder, 1, 1, sources=files)
         self.assertIn("bounds.py", rows[0]["patch"])
+
+    def test_oracle(self):
+        from code_harness.bench.checks import reference
+
+        _, _, files, edits = CASES[0]
+        with seed(files) as repo:
+            patch, ms = reference(repo, edits)
+        self.assertIn("+(page - 1)", patch.replace("    return ", ""))
+        self.assertIn("pager.py", patch)
+        self.assertGreater(ms, 0)
