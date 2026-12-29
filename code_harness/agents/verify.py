@@ -45,7 +45,7 @@ def verify(tree, revision, plan, edits, command, timeout=30):
     try:
         git(tree, "diff", "--check", revision, "--")
     except subprocess.CalledProcessError as error:
-        raise ValueError(error.output or "diff check failed") from error
+        raise ValueError(error.output.decode(errors="replace") or "diff check failed") from error
     code, log = run(tree, command, timeout)
     if git(tree, "rev-parse", "HEAD").strip() != revision or git(tree, *args) != patch:
         raise ValueError("test command changed tracked files or HEAD")

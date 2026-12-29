@@ -11,8 +11,8 @@ def environment():
 
 def git(root, *args):
     return subprocess.check_output(
-        ["git", *args], cwd=root, env=environment(), text=True, stderr=subprocess.PIPE
-    )
+        ["git", *args], cwd=root, env=environment(), stderr=subprocess.PIPE
+    ).decode()
 
 
 @contextmanager

@@ -27,5 +27,6 @@ def parse(patch):
                 right -= 1
             if min(left, right) < 0:
                 raise ValueError(f"{path}:{header[1]} inconsistent hunk counts")
-        edits.append(dict(path=path, old="\n".join(before), new="\n".join(after)))
+        edits.append(dict(path=path, old="".join(s + "\n" for s in before),
+                          new="".join(s + "\n" for s in after)))
     return edits

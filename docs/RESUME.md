@@ -67,3 +67,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W6-01d](perf/025-w6-01d.md) cases: seed UTF-8 framing settings and extensions. tests.test_cases.Seeds.test_formats passed, median 0.5782 ms locally including checks. Full suite 26 passed.
 
 - 2026-12-30 [W6-01e](perf/026-w6-01e.md) cases: seed snapshot aliasing cache misses and negative bins. tests.test_cases.Seeds.test_state passed, median 0.6726 ms locally including checks. Full suite 27 passed.
+
+- 2026-12-30 [W3-02b](perf/027-w3-02b.md) editor: preserve blank hunk rows and Git line endings. tests.test_edit.Edit.test_blank passed, median 9.079 ms locally including checks. Full suite 29 passed.

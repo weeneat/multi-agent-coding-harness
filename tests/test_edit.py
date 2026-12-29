@@ -53,3 +53,17 @@ class Edit(Repo):
                     patch.replace("+x", "x")):
             with self.assertRaises(ValueError):
                 parse(bad)
+
+    def test_blank(self):
+        from code_harness.editor import apply
+        from code_harness.editor.unified import parse
+
+        apply(self.repo, parse("--- a/a.py\n+++ b/a.py\n@@ -1 +1,2 @@\n-x = 0\n+x = 1\n+\n"))
+        self.assertEqual((self.repo / "a.py").read_bytes(), b"x = 1\n\n")
+
+    def test_crlf(self):
+        from code_harness.sandbox import git
+
+        file = self.repo / "a.py"
+        file.write_bytes(b"x = 0\r\ny = 1\r\n")
+        self.assertIn("x = 0\r\n", git(self.repo, "diff"))
