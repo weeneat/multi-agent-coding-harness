@@ -11,3 +11,18 @@ class Guard(Repo):
             guard(self.repo, {}, [edit])
         with self.assertRaisesRegex(ValueError, "debug"):
             guard(self.repo, {"a.py": 0}, [edit])
+
+    def test_mutation(self):
+        import sys
+        from code_harness.editor import repair
+        from code_harness.sandbox import git
+
+        test = self.repo / "test_a.py"
+        test.write_text("assert True")
+        git(self.repo, "add", ".")
+        git(self.repo, "-c", "user.name=test", "-c", "user.email=test@example.org",
+            "commit", "--no-gpg-sign", "-qm", "test")
+        change = dict(path="a.py", old="x = 0", new="x = 1")
+        with self.assertRaisesRegex(ValueError, "changed tracked"):
+            repair(self.repo, change, [sys.executable, "-c", "import os; os.unlink('test_a.py')"])
+        self.assertTrue(test.exists())

@@ -1,7 +1,6 @@
 from pathlib import Path
 
 from ..sandbox import checkout, git
-from ..sandbox.runner import run
 
 
 def source(root, path):
@@ -58,7 +57,7 @@ def apply(root, edits):
 
 
 def repair(repo, edit, command):
+    from ..agents.verify import verify
     with checkout(repo) as tree:
-        apply(tree, [edit])
-        code, log = run(tree, command)
-        return code, log if code else git(tree, "diff", "HEAD")
+        revision = git(tree, "rev-parse", "HEAD").strip()
+        return verify(tree, revision, {edit["path"]: 0}, [edit], command)

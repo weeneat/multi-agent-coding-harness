@@ -1,4 +1,5 @@
 import ast
+import subprocess
 from pathlib import Path
 
 from ..editor import apply, source
@@ -30,3 +31,22 @@ def guard(tree, plan, edits):
     for file, count in before.items():
         if debug_calls(file) > count:
             raise ValueError(f"debug call added in {file.name}")
+
+
+def verify(tree, revision, plan, edits, command, timeout=30):
+    from ..sandbox import git
+    from ..sandbox.runner import run
+
+    guard(tree, plan, edits)
+    args = ("diff", "--no-ext-diff", "--no-textconv", "--no-color", revision, "--")
+    patch = git(tree, *args)
+    if not patch:
+        raise ValueError("empty diff")
+    try:
+        git(tree, "diff", "--check", revision, "--")
+    except subprocess.CalledProcessError as error:
+        raise ValueError(error.output or "diff check failed") from error
+    code, log = run(tree, command, timeout)
+    if git(tree, "rev-parse", "HEAD").strip() != revision or git(tree, *args) != patch:
+        raise ValueError("test command changed tracked files or HEAD")
+    return code, log if code else patch
