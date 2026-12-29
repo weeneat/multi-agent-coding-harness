@@ -40,3 +40,12 @@ class Bench(TestCase):
         self.assertIn("+(page - 1)", patch.replace("    return ", ""))
         self.assertIn("pager.py", patch)
         self.assertGreater(ms, 0)
+
+    def test_validation(self):
+        from code_harness.bench.checks import validate
+
+        row = dict(patch="good", attempt=0, failures=[], cycles=0)
+        validate([row] * 3, "good", False, True)
+        for rows in ([row], [row, row, dict(row, patch="wrong")]):
+            with self.assertRaises(RuntimeError):
+                validate(rows, "good", False, True)

@@ -28,3 +28,37 @@ def reference(repo, edits):
         if code or "1 passed" not in log:
             raise RuntimeError(f"bad green control: {log}")
         return git(tree, "diff", "--no-color", "HEAD"), overhead
+
+
+def validate(rows, expected, multi, full):
+    from ..orchestrator import winner
+
+    if len(rows) != 3 or not expected or not winner(rows):
+        raise RuntimeError("incomplete or unsolved task")
+    for i, row in enumerate(rows):
+        passed = full or not multi or i == 2
+        failures = (2 - i if full else int(i < 2)) if multi else 0
+        if (row["patch"] != (expected if passed else "")
+                or len(row["failures"]) != failures
+                or any(f.get("status") != 1 for f in row["failures"])
+                or row["cycles"] != int(failures == 2)):
+            raise RuntimeError(f"unexpected result for attempt {i}: {row}")
+
+
+def evaluate(case, reverse=False):
+    from . import replay
+    from ..eval_suite import seed
+    from ..orchestrator import compete
+
+    slug, issue, files, edits = case
+    with seed(files) as repo:
+        expected, ms = reference(repo, edits)
+        task = dict(name=slug, worktree_ms=ms)
+        for full in (reverse, not reverse):
+            start = perf_counter()
+            rows = compete(repo, issue, TEST, lambda _: replay(edits), 3,
+                           3 if full else 1, sources=None if full else files)
+            seconds = perf_counter() - start
+            validate(rows, expected, len(edits) > 1, full)
+            task["full" if full else "single"] = dict(seconds=seconds, rows=rows)
+    return task
