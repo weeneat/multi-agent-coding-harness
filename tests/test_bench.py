@@ -49,3 +49,15 @@ class Bench(TestCase):
         for rows in ([row], [row, row, dict(row, patch="wrong")]):
             with self.assertRaises(RuntimeError):
                 validate(rows, "good", False, True)
+
+    def test_metrics(self):
+        from code_harness.bench import metrics
+
+        row = dict(patch="ok", attempt=1, iterations=2, cycles=0, bytes=40)
+        rows = [dict(row, patch="", iterations=1), row, row]
+        report = metrics([dict(full=dict(rows=rows, seconds=1))], "full")
+        self.assertEqual(report["pass1"], 0)
+        self.assertEqual(report["pass3"], 1)
+        self.assertEqual(report["estimated_tokens_per_solve"], 30)
+        self.assertEqual(report["mean_winner_iterations"], 2)
+        self.assertEqual(report["test_rounds"], 5)

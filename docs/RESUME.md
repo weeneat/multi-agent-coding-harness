@@ -81,3 +81,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W6-02c](perf/032-w6-02c.md) bench: require red seeds and independent reference patches. tests.test_bench.Bench.test_oracle passed, median 624.2708 ms locally including checks. Full suite 34 passed.
 
 - 2026-12-30 [W6-02d](perf/033-w6-02d.md) bench: reject incomplete runs and false greens. tests.test_bench.Bench.test_validation passed, median 0.4187 ms locally including checks. Full suite 35 passed.
+
+- 2026-12-30 [W6-03](perf/034-w6-03.md) bench: compute solve rates iterations cycles and cost. tests.test_bench.Bench.test_metrics passed, median 0.3841 ms locally including checks. Full suite 36 passed.
