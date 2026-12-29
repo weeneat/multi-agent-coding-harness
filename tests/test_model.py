@@ -1,6 +1,7 @@
 import subprocess
 import sys
 from unittest import TestCase
+from .test_tree import Repo
 
 from code_harness.agents import provider
 
@@ -15,15 +16,16 @@ class Provider(TestCase):
         with self.assertRaises(subprocess.TimeoutExpired):
             provider(["sleep", "3"], timeout=0.05)({})
 
+
+class Roles(Repo):
     def test_roles(self):
         from code_harness.agents import code, plan_files
-        from pathlib import Path
 
         stats = {"bytes": 0}
-        root = Path.cwd()
-        path = "code_harness/__main__.py"
+        root = self.repo
+        path = "a.py"
         context = plan_files(lambda q: {path: 0}, stats, root, "fix", 0)
-        self.assertIn("def main", context[path])
+        self.assertIn("x = 0", context[path])
         self.assertEqual(code(lambda q: [q["role"]], stats, "fix", 0, context, {}), ["coder"])
         self.assertGreater(stats["bytes"], len(context[path]))
         with self.assertRaises(ValueError):

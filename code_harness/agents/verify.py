@@ -15,9 +15,9 @@ def protected(path):
 
 def debug_calls(file):
     nodes = ast.walk(ast.parse(file.read_bytes()))
-    return Counter(ast.dump(n) for n in nodes if isinstance(n, ast.Call) and
-               ast.unparse(n.func) in {"print", "builtins.print", "breakpoint", "pdb.set_trace"}
-               )
+    debug = {"print", "builtins.print", "breakpoint", "pdb.set_trace"}
+    return Counter(ast.dump(n) for n in nodes
+                   if isinstance(n, ast.Call) and ast.unparse(n.func) in debug)
 
 
 def guard(tree, plan, edits):
