@@ -49,3 +49,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W4-02b](perf/016-w4-02b.md) agents: constrain plans and track request and reply bytes. tests.test_model.Provider.test_roles passed, median 31.49 ms locally including checks. Full suite 17 passed.
 
 - 2026-12-30 [W4-03](perf/017-w4-03.md) loop: retry failed edits from a clean pinned checkout. tests.test_loop.Loop.test_retry passed, median 251.7553 ms locally including checks. Full suite 18 passed.
+
+- 2026-12-30 [W4-04](perf/018-w4-04.md) cli: run role replays and command providers. tests.test_cli.CLI.test_roles passed, median 151.2774 ms locally including checks. Full suite 19 passed.

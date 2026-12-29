@@ -19,3 +19,16 @@ class CLI(Repo):
             else:
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("+x = 1", result.stdout)
+
+    def test_roles(self):
+        request = self.repo / "input.json"
+        edit = dict(path="a.py", old="x = 0", new="x = 1")
+        spec = dict(issue="set x", plan={"a.py": 0}, replies=[[], [edit]])
+        request.write_text(json.dumps(spec))
+        result = subprocess.run(
+            [sys.executable, "-m", "code_harness", self.repo, request,
+             sys.executable, "-c", "import a; assert a.x == 1"],
+            capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("+x = 1", result.stdout)
+        self.assertIn("nonempty", result.stderr)
