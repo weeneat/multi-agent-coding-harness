@@ -75,3 +75,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W5-02c](perf/029-w5-02c.md) loop: keep a winning peer when a provider times out. tests.test_loop.Loop.test_timeout passed, median 75.3503 ms locally including checks. Full suite 31 passed.
 
 - 2026-12-30 [W6-02a](perf/030-w6-02a.md) bench: materialize clean seeded Git repositories. tests.test_bench.Bench.test_seed passed, median 25.2986 ms locally including checks. Full suite 32 passed.
+
+- 2026-12-30 [W6-02b](perf/031-w6-02b.md) bench: replay identical first proposals with and without feedback. tests.test_bench.Bench.test_script passed, median 80.6642 ms locally including checks. Full suite 33 passed.

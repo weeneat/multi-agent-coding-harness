@@ -15,10 +15,10 @@ def signature(feedback):
     return hashlib.sha256(stable.encode()).hexdigest()
 
 
-def attempt(repo, revision, issue, command, model, number=0, rounds=3, timeout=30):
+def attempt(repo, revision, issue, command, model, number=0, rounds=3, timeout=30, sources=None):
     stats = dict(attempt=number, revision=revision, bytes=0, cycles=0, failures=[], patch="")
     previous = None
-    feedback, context = {}, None
+    feedback, context = {}, sources
     for iteration in range(1, rounds + 1):
         stats["iterations"] = iteration
         with checkout(repo, revision) as tree:
@@ -50,7 +50,7 @@ def winner(results):
                default=None)
 
 
-def compete(repo, issue, command, factory, count=2, rounds=3, timeout=30):
+def compete(repo, issue, command, factory, count=2, rounds=3, timeout=30, sources=None):
     from concurrent.futures import ThreadPoolExecutor
     from ..sandbox import git
 
@@ -59,7 +59,7 @@ def compete(repo, issue, command, factory, count=2, rounds=3, timeout=30):
     revision = git(repo, "rev-parse", "HEAD").strip()
 
     def worker(number):
-        return attempt(repo, revision, issue, command, factory(number), number, rounds, timeout)
+        return attempt(repo, revision, issue, command, factory(number), number, rounds, timeout, sources)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         return list(pool.map(worker, range(count)))

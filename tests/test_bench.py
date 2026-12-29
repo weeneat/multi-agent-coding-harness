@@ -12,3 +12,21 @@ class Bench(TestCase):
         with self.assertRaisesRegex(RuntimeError, "host"):
             with seed(files) as repo:
                 (repo / "unexpected").touch()
+
+    def test_script(self):
+        from code_harness.bench import replay
+        from code_harness.orchestrator import compete
+
+        _, issue, files, edits = CASES[0]
+        model = replay(edits)
+        q = dict(role="coder", attempt=0, sources=files, feedback={})
+        self.assertEqual(model(q), edits[:1])
+        q["feedback"]["hint"] = "change"
+        self.assertEqual(model(q), edits)
+        with seed(files) as repo:
+            def coder(request):
+                self.assertEqual(request["role"], "coder")
+                return model(request)
+
+            rows = compete(repo, issue, ["true"], lambda _: coder, 1, 1, sources=files)
+        self.assertIn("bounds.py", rows[0]["patch"])
