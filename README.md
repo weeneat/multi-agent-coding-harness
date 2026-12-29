@@ -9,3 +9,5 @@ python3 -m code_harness /path/to/repo request.json python3 -m pytest -q
 ```
 
 The initial JSON request takes path, old and new strings. Only committed files are visible. Review stdout before applying any patch.
+
+Inspect ranked navigation with `python3 -m unittest tests.test_index -v`.

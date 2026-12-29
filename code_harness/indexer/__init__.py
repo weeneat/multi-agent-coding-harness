@@ -60,3 +60,34 @@ def index(root):
         return -degree[module], path
 
     return {path: records[path] for path in sorted(records, key=rank)}
+
+
+def repo_map(records, budget=1499):
+    rows = []
+    for path, (symbols, _, _) in records.items():
+        for start, end, signature in [(0, 0, "module"), *symbols]:
+            row = f"{path}:{start}-{end} {signature}\n"
+            size = len(row.encode())
+            if size <= budget:
+                rows.append(row)
+                budget -= size
+    return "".join(rows)
+
+
+def slices(root, records, plan):
+    if not isinstance(plan, dict) or not 1 <= len(plan) <= 3:
+        raise ValueError("plan must map 1–3 paths to start lines")
+    selected = {}
+    for path, start in plan.items():
+        if path not in records or type(start) is not int:
+            raise ValueError(f"unknown source or invalid line: {path}")
+        lines = (root / path).read_text().splitlines(True)
+        ends = {i: j for i, j, _ in records[path][0]}
+        if start == 0:
+            block = lines[:80]
+        elif start in ends:
+            block = lines[start - 1:ends[start]]
+        else:
+            raise ValueError(f"{path}:{start} is not a definition")
+        selected[path] = "".join(block).encode()[:4096].decode(errors="ignore")
+    return selected

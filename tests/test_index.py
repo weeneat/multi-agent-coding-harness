@@ -29,3 +29,17 @@ class Graph(Repo):
         records = index(self.repo)
         self.assertEqual(next(iter(records)), "p/z.py")
         self.assertFalse(records["broken.py"][0])
+
+    def test_budget(self):
+        from code_harness.indexer import repo_map, slices
+
+        path = "π.py"
+        text = "a = 1\ndef f(): pass\n"
+        (self.repo / path).write_text(text)
+        records = {path: scan(text + "def " + "f" * 1600 + "(): pass")}
+        for budget in (0, 16, 17, 1499):
+            self.assertLessEqual(len(repo_map(records, budget).encode()), budget)
+        self.assertIn("def f()", repo_map(records))
+        self.assertEqual(slices(self.repo, records, {path: 2})[path], "def f(): pass\n")
+        with self.assertRaises(ValueError):
+            slices(self.repo, records, {path: 1})

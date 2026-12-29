@@ -29,3 +29,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W2-01](perf/006-w2-01.md) index: extract nested signatures calls and imports. tests.test_index.Symbols.test_nested passed, median 0.5144 ms locally including checks. Full suite 7 passed.
 
 - 2026-12-30 [W2-02a](perf/007-w2-02a.md) index: rank tracked modules by inbound import degree. tests.test_index.Graph.test_order passed, median 12.0113 ms locally including checks. Full suite 8 passed.
+
+- 2026-12-30 [W2-02b](perf/008-w2-02b.md) index: bound the map and select exact definition slices. tests.test_index.Graph.test_budget passed, median 8.2708 ms locally including checks. Full suite 9 passed.
