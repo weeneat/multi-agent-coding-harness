@@ -48,10 +48,18 @@ def supervise(command, timeout, memory, cpu):
 def run(root, command, timeout=30, memory=512, cpu=15):
     from . import environment
     request = json.dumps([command, timeout, memory, cpu])
-    result = subprocess.check_output(
+    with subprocess.Popen(
         [sys.executable, "-I", __file__], cwd=root, env=environment(),
-        text=True, input=request, start_new_session=True,
-    )
+        text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, start_new_session=True,
+    ) as supervisor:
+        try:
+            result, _ = supervisor.communicate(request)
+        except KeyboardInterrupt:
+            # Killing the supervisor here would orphan the separate test group.
+            supervisor.communicate()
+            raise
+        if supervisor.returncode:
+            raise subprocess.CalledProcessError(supervisor.returncode, supervisor.args)
     return tuple(json.loads(result))
 
 

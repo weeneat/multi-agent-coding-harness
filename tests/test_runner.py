@@ -30,3 +30,27 @@ class Limits(TestCase):
     def test_output(self):
         command = [sys.executable, "-c", "print('a' * 100000 + 'end')"]
         self.assertEqual(run(".", command), (0, "a" * 65532 + "end\n"))
+
+    def test_interrupt(self):
+        import signal
+        import subprocess
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import time
+
+        with TemporaryDirectory() as tmp:
+            marker = Path(tmp) / "pid"
+            child = ("import os,time; "
+                     f"open({str(marker)!r}, 'w').write(str(os.getpid())); time.sleep(2)")
+            wrapper = ("from code_harness.sandbox.runner import run; "
+                       f"run('.', {[sys.executable, '-c', child]!r}, timeout=0.6)")
+            with subprocess.Popen([sys.executable, "-c", wrapper],
+                                  stderr=subprocess.DEVNULL) as controller:
+                for _ in range(150):
+                    if marker.exists() and marker.stat().st_size:
+                        break
+                    time.sleep(0.01)
+                pid = int(marker.read_text())
+                controller.send_signal(signal.SIGINT)
+                self.assertNotEqual(controller.wait(timeout=3), 0)
+                self.assertFalse(Path(f"/proc/{pid}").exists())
