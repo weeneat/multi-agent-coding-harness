@@ -45,3 +45,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W4-01b](perf/014-w4-01b.md) verifier: reject side effects even when tests exit zero. tests.test_guard.Guard.test_mutation passed, median 95.9051 ms locally including checks. Full suite 15 passed.
 
 - 2026-12-30 [W4-02a](perf/015-w4-02a.md) agents: exchange JSON with a local model command. tests.test_model.Provider.test_command passed, median 99.1353 ms locally including checks. Full suite 16 passed.
+
+- 2026-12-30 [W4-02b](perf/016-w4-02b.md) agents: constrain plans and track request and reply bytes. tests.test_model.Provider.test_roles passed, median 31.49 ms locally including checks. Full suite 17 passed.
