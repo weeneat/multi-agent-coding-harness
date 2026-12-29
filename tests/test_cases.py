@@ -24,3 +24,7 @@ class Seeds(TestCase):
     def test_formats(self):
         from code_harness.eval_suite.batch4 import CASES
         self.check_cases(CASES)
+
+    def test_state(self):
+        from code_harness.eval_suite.batch5 import CASES
+        self.check_cases(CASES)

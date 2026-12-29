@@ -65,3 +65,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W6-01c](perf/024-w6-01c.md) cases: seed thread coroutine and callback isolation. tests.test_cases.Seeds.test_concurrency passed, median 0.6147 ms locally including checks. Full suite 25 passed.
 
 - 2026-12-30 [W6-01d](perf/025-w6-01d.md) cases: seed UTF-8 framing settings and extensions. tests.test_cases.Seeds.test_formats passed, median 0.5782 ms locally including checks. Full suite 26 passed.
+
+- 2026-12-30 [W6-01e](perf/026-w6-01e.md) cases: seed snapshot aliasing cache misses and negative bins. tests.test_cases.Seeds.test_state passed, median 0.6726 ms locally including checks. Full suite 27 passed.
