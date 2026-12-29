@@ -23,3 +23,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W1-02b](perf/003-w1-02b.md) runner: reap descendants on timeout and ordinary exit. tests.test_runner.Limits.test_descendants passed, median 400.5549 ms locally including checks. Full suite 3 passed.
 
 - 2026-12-30 [W1-03](perf/004-w1-03.md) editor: test a single exact repair in a disposable tree. tests.test_edit.Edit.test_repair passed, median 238.3431 ms locally including checks. Full suite 5 passed.
+
+- 2026-12-30 [W1-04](perf/005-w1-04.md) cli: print a tested diff or a failure diagnostic. tests.test_cli.CLI.test_demo passed, median 189.1806 ms locally including checks. Full suite 6 passed.

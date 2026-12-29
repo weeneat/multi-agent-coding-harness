@@ -1,0 +1,11 @@
+# Multi-agent coding harness
+
+Run from this directory on Linux with Python 3.10+ and Git. Try `python3 -m unittest tests.test_cli -v` for an isolated repair, or `python3 -m unittest -v` for all tests.
+
+Use only trusted repos and commands. Git worktrees and process limits do not confine potentially hostile code.
+
+```sh
+python3 -m code_harness /path/to/repo request.json python3 -m pytest -q
+```
+
+The initial JSON request takes path, old and new strings. Only committed files are visible. Review stdout before applying any patch.
