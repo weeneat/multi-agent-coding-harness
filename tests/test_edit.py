@@ -16,3 +16,11 @@ class Edit(Repo):
         for path in ("../a.py", "/tmp/a.py", ".git/config"):
             with self.assertRaises(ValueError):
                 source(self.repo, path)
+
+    def test_anchor(self):
+        from code_harness.editor import anchor
+
+        self.assertEqual(anchor("#\na  \nb\n", "a\nb", "c", "p"), "#\nc\n")
+        for text in ("a\na  \n", "  a", "alpha"):
+            with self.assertRaisesRegex(ValueError, "p: expected one match"):
+                anchor(text, "a", "b", "p")

@@ -13,12 +13,27 @@ def source(root, path):
     return target
 
 
+def anchor(text, old, new, path):
+    if not all(isinstance(s, str) for s in (old, new)) or not old.strip():
+        raise ValueError(f"{path}: expected nonempty search and string replacement")
+    lines = text.splitlines(keepends=True)
+    stripped = [line.rstrip() for line in lines]
+    needle = [line.rstrip() for line in old.splitlines()]
+    width = len(needle)
+    matches = [i for i in range(len(lines)) if stripped[i:i + width] == needle]
+    if len(matches) != 1:
+        numbers = [i + 1 for i in matches[:5]]
+        raise ValueError(f"{path}: expected one match for {needle[0]!r}, lines {numbers}")
+    start = matches[0]
+    end = start + width
+    if new and not new.endswith("\n") and lines[end - 1].endswith("\n"):
+        new += "\n"
+    return "".join(lines[:start] + [new] + lines[end:])
+
+
 def replace(root, path, old, new):
     target = source(root, path)
-    text = target.read_text()
-    if not old or text.count(old) != 1:
-        raise ValueError(f"{path}: expected one match for {old!r}")
-    updated = text.replace(old, new)
+    updated = anchor(target.read_text(), old, new, path)
     compile(updated, path, "exec")
     target.write_text(updated)
 
