@@ -20,3 +20,7 @@ class Seeds(TestCase):
     def test_concurrency(self):
         from code_harness.eval_suite.batch3 import CASES
         self.check_cases(CASES)
+
+    def test_formats(self):
+        from code_harness.eval_suite.batch4 import CASES
+        self.check_cases(CASES)
