@@ -1,0 +1,31 @@
+import re
+
+
+def parse(patch):
+    lines = iter(patch.splitlines())
+    path, edits = None, []
+    for line in lines:
+        if line.startswith("--- a/"):
+            path = line[6:]
+            if next(lines, "") != "+++ b/" + path:
+                raise ValueError(f"{path}: expected matching +++ b/ header")
+            line = next(lines, "")
+        header = re.fullmatch(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@.*", line)
+        if not path or not header:
+            raise ValueError(f"expected unified hunk near {line!r}")
+        before, after = [], []
+        left, right = int(header[2] or 1), int(header[4] or 1)
+        while left or right:
+            row = next(lines, "")
+            if not row or row[0] not in "+- ":
+                raise ValueError(f"{path}:{header[1]} malformed or short hunk at {row!r}")
+            if row[0] != "+":
+                before.append(row[1:])
+                left -= 1
+            if row[0] != "-":
+                after.append(row[1:])
+                right -= 1
+            if min(left, right) < 0:
+                raise ValueError(f"{path}:{header[1]} inconsistent hunk counts")
+        edits.append(dict(path=path, old="\n".join(before), new="\n".join(after)))
+    return edits

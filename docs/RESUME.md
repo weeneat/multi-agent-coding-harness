@@ -35,3 +35,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W3-01a](perf/009-w3-01a.md) editor: match shifted lines and reject ambiguous anchors. tests.test_edit.Edit.test_anchor passed, median 7.479 ms locally including checks. Full suite 10 passed.
 
 - 2026-12-30 [W3-01b](perf/010-w3-01b.md) editor: validate whole batches before writing. tests.test_edit.Edit.test_batch passed, median 14.8111 ms locally including checks. Full suite 11 passed.
+
+- 2026-12-30 [W3-02](perf/011-w3-02.md) editor: parse counted unified hunks into bounded edits. tests.test_edit.Edit.test_unified passed, median 8.4871 ms locally including checks. Full suite 12 passed.

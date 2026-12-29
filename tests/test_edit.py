@@ -41,3 +41,15 @@ class Edit(Repo):
             apply(self.repo, [dict(first, path="link.py")])
         apply(self.repo, [first, dict(second, new="b = 2")])
         self.assertEqual((self.repo / "b.py").read_text(), "b = 2")
+
+    def test_unified(self):
+        from code_harness.editor import apply
+        from code_harness.editor.unified import parse
+
+        patch = "--- a/a.py\n+++ b/a.py\n@@ -8 +8 @@\n-x = 0\n+x = 2\n"
+        apply(self.repo, parse(patch))
+        self.assertEqual((self.repo / "a.py").read_text(), "x = 2\n")
+        for bad in (patch.replace("-8", "-8,2"), patch.replace("b/a", "b/b"),
+                    patch.replace("+x", "x")):
+            with self.assertRaises(ValueError):
+                parse(bad)
