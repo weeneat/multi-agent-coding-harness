@@ -47,3 +47,5 @@ Focused measurements include fixture and assertion costs. Each linked report rec
 - 2026-12-30 [W4-02a](perf/015-w4-02a.md) agents: exchange JSON with a local model command. tests.test_model.Provider.test_command passed, median 99.1353 ms locally including checks. Full suite 16 passed.
 
 - 2026-12-30 [W4-02b](perf/016-w4-02b.md) agents: constrain plans and track request and reply bytes. tests.test_model.Provider.test_roles passed, median 31.49 ms locally including checks. Full suite 17 passed.
+
+- 2026-12-30 [W4-03](perf/017-w4-03.md) loop: retry failed edits from a clean pinned checkout. tests.test_loop.Loop.test_retry passed, median 251.7553 ms locally including checks. Full suite 18 passed.
